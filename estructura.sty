@@ -67,3 +67,29 @@
 \newcommand{\separadorInforme}[2]{%
   \clearpage\null\vfill\begingroup\setlength{\parskip}{0pt}%
   \centering\Large\bfseries #1\par #2\par\endgroup\vfill\null\clearpage}
+
+% Numeración del informe y entradas de los índices.
+\newcommand{\capituloInforme}[1]{%
+ \refstepcounter{tituloPlan}\phantomsection
+ \addcontentsline{toc}{section}{Capítulo \Roman{tituloPlan}. #1}%
+ \section*{CAPÍTULO \Roman{tituloPlan}. \MakeUppercase{#1}}}
+\newcommand{\seccionInforme}[1]{%
+ \refstepcounter{subtituloPlan}\phantomsection
+ \addcontentsline{toc}{subsection}{\thesubtituloPlan. #1}%
+ \subsection*{\thesubtituloPlan. \MakeUppercase{#1}}}
+\newcommand{\detalleInforme}[1]{%
+ \refstepcounter{apartadoPlan}\phantomsection
+ \addcontentsline{toc}{subsubsection}{\theapartadoPlan. #1}%
+ \subsubsection*{\theapartadoPlan. #1}}
+\newcommand{\temaInforme}[1]{\tituloManual{#1}}
+\newcommand{\bibliografiaInforme}{\clearpage\phantomsection
+ \addcontentsline{toc}{section}{Referencias}\rotuloPlan{REFERENCIAS}\iniciarReferencias}
+\newenvironment{matrizInforme}[1]{%
+ \begin{landscape}\thispagestyle{empty}\estiloFicha\small
+ \refstepcounter{table}\phantomsection
+ \addcontentsline{lot}{table}{\protect\numberline{\thetable}#1}%
+ \tituloTabla{\thetable}{#1}\iniciotablaHorizontal
+ \renewcommand{\arraystretch}{1.12}\noindent
+ \begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.145\linewidth}>{\RaggedRight\arraybackslash}p{.17\linewidth}>{\RaggedRight\arraybackslash}p{.145\linewidth}>{\RaggedRight\arraybackslash}p{.32\linewidth}>{\RaggedRight\arraybackslash}p{.16\linewidth}@{}}
+ \toprule Variable & Definición operacional & Dimensión & Indicador & Instrumento \\\midrule}
+ {\bottomrule\end{tabular}\par\paginaHorizontalCentro\end{landscape}}
