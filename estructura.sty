@@ -1,0 +1,69 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estructura}[2026/10/29 Semantica de tesis de posgrado v6]
+% SEMANTICA: estas instrucciones expresan QUE ES cada elemento,
+% mientras estilos.sty decide COMO SE VE.
+% Numeracion automatica del Plan de investigacion, independiente de Generalidades.
+\newcounter{tituloPlan}
+\newcounter{subtituloPlan}[tituloPlan]
+\newcounter{apartadoPlan}[subtituloPlan]
+\renewcommand{\thetituloPlan}{\arabic{tituloPlan}}
+\renewcommand{\thesubtituloPlan}{\thetituloPlan.\arabic{subtituloPlan}}
+\renewcommand{\theapartadoPlan}{\thesubtituloPlan.\arabic{apartadoPlan}}
+\newcommand{\encabezadoGeneralidades}{\section*{I. GENERALIDADES}}
+\newcommand{\encabezadoPlan}{\section*{II. PLAN DE INVESTIGACIÓN}}
+\newcommand{\rotuloPlan}[1]{\subsection*{#1}}
+\newcommand{\tituloPlan}[1]{\refstepcounter{tituloPlan}\subsection*{\thetituloPlan. #1}}
+\newcommand{\subtituloPlan}[1]{\refstepcounter{subtituloPlan}\subsubsection*{\thesubtituloPlan. #1}}
+% Encabezado semantico de nivel 2 inmediatamente seguido por leyenda de tabla.
+% El espacio POSITIVO se aplica solo a esta transicion; no altera el espaciado
+% de encabezados seguidos de parrafos ni el de listas.
+\newcommand{\subtituloPlanConTabla}[1]{%
+  \subtituloPlan{#1}%
+  \par\nobreak\vspace{12pt}%
+}
+\newcommand{\apartadoPlan}[1]{\refstepcounter{apartadoPlan}\tituloManual{\theapartadoPlan. #1}}
+% Las numeraciones de Generalidades son etiquetas propias de ese bloque,
+% no pertenecen al contador de Plan de investigacion.
+\newcommand{\itemGeneral}[2]{\generalitem{#1}{#2}}
+\newcommand{\subitemGeneral}[2]{\generalsub{#1}{#2}}
+\newcommand{\rotuloGeneral}[2]{\tituloManual{#1. #2}}
+\newcommand{\rotuloTablaGeneral}[2]{\tituloManualTabla{#1. #2}}
+% Tipos de lista explicitos. La lista con titulo tiene espacio inicial propio;
+% NO se agrega espacio universal posterior a todos los titulos.
+\newenvironment{listaTrasTitulo}{\begin{listatitulo}}{\end{listatitulo}}
+\newenvironment{listaNormal}{\begin{listacuerpo}}{\end{listacuerpo}}
+\newenvironment{listaRecursos}{\begin{listarecursos}}{\end{listarecursos}}
+% Párrafo académico ordinario: texto editable sin formato manual.
+\newcommand{\parrafoTesis}[1]{\par #1\par}
+
+% Informe de tesis: elementos preliminares independientes del plan.
+% La portada cuenta como primera página y no exhibe folio.
+\newenvironment{caratulaInforme}
+  {\thispagestyle{empty}\estiloFicha\centering}
+  {\par\clearpage}
+\newcommand{\institucionInforme}[3]{%
+  {\large\bfseries #1\par}\medskip
+  {\bfseries #2\par}\medskip
+  \includegraphics[height=4.2cm,keepaspectratio]{#3}\par\medskip}
+\newcommand{\identidadInforme}[2]{%
+  \gradoPortada{#1}\bloqueTituloPortada{\bfseries #2}}
+\newcommand{\campoInforme}[2]{\estiloDato{#1}{#2}}
+\newcommand{\cargoInforme}[1]{\par\noindent\makebox[\linewidth][l]{#1}\par}
+\newcommand{\paginaPreliminar}[1]{\clearpage\estiloRotulo{#1}}
+\newcommand{\firmasInforme}[4]{%
+  \par\vfill\begingroup\estiloFicha\noindent
+  \estiloFirma{#1}{#2}{#3}\hfill
+  \estiloFirma{#4}{\autorInforme}{\hrulefill}\par\endgroup}
+\newenvironment{paginaPersonal}[1]
+  {\clearpage\estiloPersonal\ifnum#1=1\relax\null\vfill\fi}
+  {\par\clearpage}
+\newcommand{\rotuloPersonal}[1]{\par\noindent\textbf{#1}\par}
+% Cada índice admite crecimiento automático y conserva su reserva mínima.
+\newcommand{\indiceInforme}[3]{%
+  \paginaPreliminar{#1}%
+  \begingroup\setlength{\parskip}{0pt}\setstretch{1.15}%
+  \@starttoc{#2}\par\endgroup\clearpage
+  \loop\ifnum\value{page}<#3\relax\null\clearpage\repeat}
+\newcommand{\separadorInforme}[2]{%
+  \clearpage\null\vfill\begingroup\setlength{\parskip}{0pt}%
+  \centering\Large\bfseries #1\par #2\par\endgroup\vfill\null\clearpage}
