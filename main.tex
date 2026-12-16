@@ -248,7 +248,7 @@ Grado de cumplimiento de las obligaciones de preparación, verificación y segui
 Grado en que el componente alcanza el avance y los hitos programados, satisface los criterios técnicos en la primera evaluación y conserva las cantidades ejecutadas sin retrabajo. La comparación se refiere al programa de obra y a los requisitos de aceptación aplicables a cada partida (GAO, 2015).
 
 \seccionInforme{Matriz de operacionalización de variables}
-La tabla~\ref{tab:operacion} presenta los doce indicadores por componente. Cada cociente se multiplica por cien y se expresa en escala de razón. En D1 y D6, \(q_p\), \(q_e\) y \(q_s\) representan los metrados programados, ejecutados y ejecutados sin retrabajo de cada partida, respectivamente. El precio base \(p_b\) se mantiene constante en ambos términos de cada cociente y la suma comprende las partidas del componente.
+Cada componente se caracteriza mediante doce indicadores. Cada cociente se multiplica por cien y se expresa en escala de razón. En D1 y D6, \(q_p\), \(q_e\) y \(q_s\) representan los metrados programados, ejecutados y ejecutados sin retrabajo de cada partida, respectivamente. El precio base \(p_b\) se mantiene constante en ambos términos de cada cociente y la suma comprende las partidas del componente.
 
 \begin{matrizInforme}{Operacionalización de las variables del cierre de Azulmina}
 \label{tab:operacion}Aplicación del sistema de control y aseguramiento de calidad & Cumplimiento de obligaciones exigibles por componente. & Planificación y coordinación &
@@ -265,6 +265,8 @@ Desempeño técnico operativo & Avance, conformidad inicial y trabajo conservado
 & & Ejecución sin retrabajo & \celdaIndicadores{\item D5. Lotes sin retrabajo / lotes ejecutados con seguimiento.
 \item D6. Ejecución sin retrabajo ponderada, \(\sum(q_s p_b)/\sum(q_e p_b)\).} & Matriz de desempeño.\\
 \end{matrizInforme}
+
+La tabla~\ref{tab:operacion} muestra cómo se relacionan las dos variables a través de sus dimensiones. Los indicadores P1 a P6 miden la aplicación del sistema de control y aseguramiento de calidad, mientras que D1 a D6 describen el desempeño técnico operativo. Cada par vincula una práctica con un resultado del mismo componente. Por ejemplo, P3 mide la proporción de ensayos realizados oportunamente y D4, la proporción de ensayos iniciales conformes. Su asociación permite examinar si los componentes que atendieron a tiempo una mayor proporción de pruebas también obtuvieron una mayor proporción de resultados favorables.
 
 \seccionInforme{Objetivos}
 \detalleInforme{Objetivo general}
@@ -682,7 +684,11 @@ Para cada par se contrastó \(H_0: \rho_s=0\) frente a \(H_a: \rho_s\ne0\). Se c
  p=\frac{K+1}{B+1}.
 \end{equation}
 
-Se aplicó Holm a las doce probabilidades ordenadas de menor a mayor (R Core Team, s. f.). En la posición \(i\) se multiplicó cada valor por \(13-i\) y se tomó el máximo acumulado hasta esa posición, limitado a uno. Para la probabilidad ordenada \(p_{(j)}\), el ajuste en la posición \(i\) se expresa como
+Cada hipótesis específica relacionó dos indicadores de una dimensión del sistema de calidad con dos indicadores de la dimensión correspondiente del desempeño. De esas combinaciones se obtuvieron cuatro contrastes por hipótesis y doce en total. Un mismo indicador intervino en más de una prueba. Por ejemplo, el cumplimiento de los requisitos previos se comparó primero con el avance y luego con los hitos de los mismos 50 componentes. Las pruebas compartieron así observaciones y medidas, por lo que sus resultados podían estar relacionados.
+
+Como bastaba una asociación significativa para rechazar la nulidad general, evaluar cada par por separado al nivel de 0,05 exponía la conclusión sobre las dos variables a un riesgo acumulado de falsos positivos. Se agruparon los doce contrastes en una sola familia y se aplicó el procedimiento de Holm para controlar en 0,05 la probabilidad de rechazar al menos una hipótesis nula verdadera. Este procedimiento admite dependencia entre pruebas cuando las probabilidades de partida son válidas (R Core Team, s. f.). El remuestreo por zonas atendió a la dependencia entre componentes de un mismo frente y el ajuste de Holm atendió a la multiplicidad de los contrastes.
+
+El ajuste conservó los porcentajes de cada componente, los coeficientes de Spearman y sus intervalos individuales. Para decidir qué asociaciones sustentaban las hipótesis se ordenaron las doce probabilidades bilaterales de menor a mayor. En la posición \(i\) se multiplicó cada valor por \(13-i\) y se tomó el máximo acumulado hasta esa posición, limitado a uno. Para la probabilidad ordenada \(p_{(j)}\), el ajuste en la posición \(i\) se expresa como
 \begin{equation}\label{eq:holmaz}
  p^{\mathrm{aj}}_{(i)}=\min\left\{1,\max_{1\leq j\leq i}\left[(13-j)p_{(j)}\right]\right\}.
 \end{equation}
@@ -732,7 +738,7 @@ Duración programada & 539 días en la tarea resumen del cronograma \\
 Período de análisis & Enero a diciembre de 2025 \\
 }{Monto y plazo según AMSAC (2023). El plazo de la ficha coincide con el contractual. La duración corresponde al cronograma detallado, tarea 1.}
 
-El contrato de obra registró un monto de S/ 39~383~680,50 y un plazo de 540 días (AMSAC, 2023). El valor referencial de la ficha técnica, de S/ 41~474~024,38 con impuestos a precios de febrero de 2023, corresponde a la estimación previa a la contratación. Ambos importes corresponden a etapas distintas. Para medir un eventual ahorro en la ejecución se necesitaría comparar el gasto efectivo con el presupuesto de referencia para el mismo alcance.
+La tabla~\ref{tab:az1} presenta las condiciones de contratación y programación que delimitan la lectura del avance. El plazo contractual de 540 días y los 539 días de la tarea resumen comprenden la intervención completa. Para evaluar el cumplimiento físico durante 2025 se tomó como referencia la parte del trabajo programada para ese año. El monto de S/ 39~383~680,50 corresponde al contrato de obra (AMSAC, 2023), mientras que los S/ 41~474~024,38 de la ficha técnica corresponden al valor referencial con impuestos a precios de febrero de 2023.
 
 La figura~\ref{fig:az3} presenta la tarea resumen del cronograma y el inicio de las obras provisionales. La ampliación permite identificar la duración asignada a la movilización, el campamento y el replanteo.
 
@@ -770,7 +776,7 @@ Indicadores & 12 & Medidas por componente \\
 Base analítica & 600 & Cocientes válidos \\
 }{Inventario, Partidas, Controles y Desempeno. Los lotes evaluados y seguidos se presentan por función. No deben sumarse.}
 
-Las 1073 partidas dieron lugar a 4292 requisitos previos, a razón de cuatro por partida. Los 1313 lotes se consideraron en dos momentos de la evaluación. El primero correspondió a la decisión inicial de conformidad y el segundo al seguimiento del trabajo que permaneció sin correcciones. La coincidencia de ambos totales permitió conservar la misma cobertura de lotes en los dos indicadores.
+La tabla~\ref{tab:az2} muestra cómo se consolidaron 1073 partidas en 50 componentes. Las partidas determinaron el número de requisitos previos de planificación, que ascendió a 4292. En cambio, la conformidad inicial y el seguimiento del retrabajo se evaluaron sobre los mismos 1313 lotes. Cada lote intervino en dos indicadores distintos y cada componente aportó una sola observación a cada prueba de correlación.
 
 Los 2056 ensayos constituyeron un universo distinto. Un lote podía requerir varias determinaciones, por lo que la conformidad de los ensayos se calculó respecto de las pruebas válidas y la aceptación de los lotes, respecto de las unidades evaluadas. La base final reunió doce indicadores para cada uno de los 50 componentes, calculados con las ecuaciones~\ref{eq:proporcion} a~\ref{eq:conservado}.
 
@@ -791,7 +797,7 @@ P5 & Registros con cinco campos completos & 50 & 89,69 & 91,94 & 8,36 & 66,67 & 
 P6 & Acciones correctivas verificadas en plazo & 50 & 79,73 & 83,33 & 23,74 & 0,00 & 100,00 & 32,14 \\
 }{Media, mediana y extremos en porcentaje. Desviación estándar (DE) y rango intercuartílico (RIC) en puntos porcentuales. Cada componente tuvo el mismo peso.}
 
-Las inspecciones previas a la liberación alcanzaron la media más alta, con 90,04\,\%, seguidas por la integridad de los registros, con 89,69\,\%. La distancia entre ambas medias fue de 0,35 puntos porcentuales. En la mitad central de los componentes, la dispersión de las inspecciones llegó a 14,11 puntos porcentuales y la de los registros completos a 8,86. La proximidad de los promedios coexistió así con diferencias en la regularidad del cumplimiento.
+La tabla~\ref{tab:az3} muestra que las inspecciones previas a la liberación (P4) y la integridad de los registros (P5) alcanzaron las medias más altas del sistema de calidad, con 90,04 y 89,69\,\%, respectivamente. Aunque las medias difirieron en apenas 0,35 puntos porcentuales, el rango intercuartílico de P4 alcanzó 14,11 puntos y el de P5, 8,86. Entre los componentes centrales de la distribución, el cumplimiento de la obligación documental fue más uniforme que la oportunidad de las inspecciones.
 
 Los acuerdos atendidos en plazo presentaron la media más baja, con 77,03\,\%. La mayor variación correspondió a la verificación oportuna de acciones correctivas, cuyos porcentajes abarcaron todo el intervalo entre 0 y 100\,\%. En este último indicador, el rango intercuartílico alcanzó 32,14 puntos porcentuales. Para interpretar los extremos se consideró el número de acciones exigibles en cada componente, dado que una sola verificación cambia en 20 puntos porcentuales el resultado de un componente con cinco acciones.
 
@@ -814,7 +820,7 @@ D5 & Lotes sin retrabajo & 50 & 92,11 & 94,37 & 8,34 & 64,71 & 100,00 & 11,09 \\
 D6 & Ejecución sin retrabajo a precios base & 50 & 97,85 & 99,17 & 3,15 & 85,74 & 100,00 & 3,56 \\
 }{Media, mediana y extremos en porcentaje. Desviación estándar (DE) y rango intercuartílico (RIC) en puntos porcentuales. Cada componente tuvo el mismo peso.}
 
-El avance ponderado alcanzó una media de 87,36\,\%, frente al 80,16\,\% de los hitos cumplidos en plazo. La distancia de 7,20 puntos porcentuales entre ambos promedios indica que el cumplimiento relativo fue mayor al considerar las cantidades ejecutadas que al contabilizar las entregas oportunas. La mediana de los hitos se situó en 81,82\,\% y su rango intercuartílico superó en 6,46 puntos al del avance.
+La tabla~\ref{tab:az4} presenta una diferencia de 7,20 puntos porcentuales entre el avance físico ponderado (D1), cuya media fue de 87,36\,\%, y los hitos cumplidos en plazo (D2), con una media de 80,16\,\%. Dentro de la dimensión de cumplimiento físico programado, los componentes se acercaron más a las cantidades previstas que a las fechas de entrega. Esta diferencia permite distinguir el volumen de trabajo alcanzado de la puntualidad con que se completaron los compromisos del programa.
 
 La conformidad inicial de los ensayos registró una media de 89,53\,\% y la de los lotes llegó a 85,72\,\%. La diferencia se aprecia en el componente 5, cuya configuración se presenta en la figura~\ref{fig:az8}. La vista en planta delimita la extensión del depósito y la sección permite reconocer los elementos que integran la intervención.
 
@@ -837,7 +843,7 @@ Agrupación & 11 zonas de 1 a 15 casos. Z7 y Z8 suman 26. & Remuestrear zonas co
 Multiplicidad & 12 pruebas bilaterales & Aplicar Holm en una familia con \(\alpha\) = 0,05. \\
 }{La zona representa una aproximación al frente compartido.}
 
-Veinte componentes alcanzaron el 100\,\% en la verificación oportuna de acciones correctivas. Estos casos compartieron el rango medio de las posiciones superiores de la distribución. La concentración en el máximo redujo la capacidad de distinguir entre ellos por medio de ese indicador, aun cuando el número de obligaciones atendidas fuera distinto.
+La tabla~\ref{tab:az5} muestra que los 600 cocientes fueron válidos y que los doce indicadores presentaron variación. En P6, veinte componentes compartieron el valor máximo de verificación oportuna de acciones correctivas. Al asignarles el rango medio de las posiciones superiores se preservó ese empate. Por ello, las correlaciones de P6 con las dos medidas de ejecución sin retrabajo distinguen a los componentes según su proporción de cumplimiento, aun cuando difieran en el número de acciones exigibles.
 
 Las zonas 7 y 8 reunieron 15 y 11 componentes, respectivamente. En conjunto representaron el 52\,\% de la muestra. Para examinar la influencia de esa concentración se comparó cada coeficiente con las once estimaciones obtenidas al retirar una zona por turno. El análisis de sensibilidad se centró en el signo y la variación del coeficiente. Las decisiones de significación se tomaron con la muestra completa y el ajuste de Holm.
 
@@ -860,7 +866,7 @@ P6 \(\times\) D5 & 96,15 & 88,98 & 92,45 & 95,12 & \(-\)0,1563 & \(-\)0,0280 \\
 P6 \(\times\) D6 & 99,69 & 98,87 & 99,10 & 99,76 & \(-\)0,0704 & 0,0205 \\
 }{Las medianas se expresan en porcentaje. Los grupos contienen 13, 13, 12 y 12 casos. Los extremos de \(r_s\) corresponden al análisis de influencia y difieren de los límites de confianza.}
 
-Al ordenar los casos por preparación, la mediana del avance aumentó del 81,01\,\% en el primer grupo al 94,44\,\% en el último. En cambio, al ordenarlos por integridad documental, la mediana de lotes sin retrabajo descendió del 96,15 al 89,46\,\%. Estas dos secuencias conservaron el sentido de la correlación al retirar sucesivamente cada zona.
+La tabla~\ref{tab:tendencias} muestra dos tendencias de sentido opuesto. Al ordenar los componentes por cumplimiento de requisitos previos (P1), la mediana del avance ponderado (D1) aumentó de 81,01 a 94,44\,\% entre el primer grupo y el último. Al ordenarlos por integridad de los registros (P5), la mediana de lotes sin retrabajo (D5) descendió de 96,15 a 89,46\,\%. La dirección de ambas asociaciones se mantuvo al excluir cada zona por turno.
 
 La verificación oportuna de acciones correctivas presentó una concentración de veinte casos en el máximo. Los grupos tercero y cuarto compartieron componentes con el mismo porcentaje de cumplimiento, por lo que sus diferencias de mediana dependieron en parte del orden de los códigos. En el cruce de P6 con D6, el coeficiente cambió de signo al excluir ciertas zonas. Una relación monotónica estable entre estas dos medidas habría requerido mayor consistencia en el orden de las observaciones.
 
@@ -885,6 +891,8 @@ P5 \(\times\) D6 & \(-\)2838,75 & 10399,50 & 10185,00 & \(-\)0,2758 \\
 P6 \(\times\) D5 & \(-\)925,50 & 9734,00 & 10182,50 & \(-\)0,0930 \\
 P6 \(\times\) D6 & \(-\)234,50 & 9734,00 & 10185,00 & \(-\)0,0236 \\
 }{Cada observación corresponde a un componente. Los valores empatados recibieron el promedio de sus posiciones. \(r_s\) estima la correlación \(\rho_s\).}
+
+La tabla~\ref{tab:rangosaz} permite identificar en qué pares coincidieron las posiciones relativas de los componentes. La suma positiva de productos para P1 con D1 indica que los componentes con mayor cumplimiento de requisitos previos tendieron a presentar mayor avance. En P5 con D5, la suma negativa indica que una mayor integridad documental tendió a coincidir con una menor proporción de lotes libres de retrabajo. La normalización de estas sumas permite comparar la magnitud de los coeficientes aun cuando los indicadores tengan distinta frecuencia de empates.
 
 En el primer cruce, el producto de las desviaciones de los rangos de preparación y avance sumó 6003. Al dividirlo por la raíz del producto de las sumas de cuadrados, se obtuvo
 \[
@@ -911,12 +919,14 @@ P6 \(\times\) D5 & 11 & 3556 & 0,3557 & 2 & 0,7114 & 0,7479 & 0,02500 \\
 P6 \(\times\) D6 & 12 & 7703 & 0,7704 & 1 & 0,7704 & 0,7704 & 0,05000 \\
 }{El umbral de cada posición se compara con la probabilidad original en orden ascendente hasta el primer incumplimiento. La regla equivalente compara cada probabilidad ajustada con 0,05.}
 
+La tabla~\ref{tab:holmtra} muestra que siete de los doce pares conservaron significación después del ajuste de Holm. La corrección modificó la decisión en dos cruces que habrían resultado significativos al evaluarlos por separado. El primero vinculó las inspecciones previas con la conformidad de los ensayos (P4 con D4) y el segundo relacionó los registros completos con la cantidad de trabajo conservada (P5 con D6). En ambos casos, la probabilidad ajustada fue de 0,0725, superior al nivel familiar de 0,05.
+
 Para P1 con D1 se contaron cinco réplicas extremas. La probabilidad bilateral fue \((5+1)/(9999+1)=0{,}0006\). En la tercera posición, el factor diez produjo una probabilidad ajustada de 0,0060. Para P1 con D2 y P4 con D3, el recuento de extremos fue cero y la corrección de una unidad dio una probabilidad de 0,0001, la mínima distinguible con el número de réplicas empleado.
 
 La séptima posición correspondió a P5 con D5. Sus 58 réplicas extremas dieron \(p=0{,}0059\), inferior al umbral de \(0{,}05/6\). En la octava posición, P4 con D4 presentó \(p=0{,}0145\), superior a \(0{,}05/5=0{,}0100\). En ese punto terminó la secuencia de rechazos. Los intervalos que se presentan a continuación se calcularon por separado para cada coeficiente mediante los percentiles de las réplicas.
 
 \detalleInforme{Relación de la planificación y la coordinación con el cumplimiento físico programado}
-La hipótesis nula \(H_{0,1}\) estableció que las cuatro correlaciones entre P1 y P2 por un lado y D1 y D2 por el otro eran iguales a cero. La alternativa \(H_{a,1}\) planteó que al menos una de ellas difería de cero. Con esta regla se examinó la relación de la planificación y coordinación con el cumplimiento físico programado.
+Se examinó si la preparación y la coordinación se relacionaron con la cantidad de trabajo ejecutada y con la oportunidad de las entregas. Para ello se cruzaron el cumplimiento de los requisitos previos (P1) y la atención de los acuerdos en plazo (P2) con el avance ponderado (D1) y la puntualidad de los hitos (D2). La hipótesis nula \(H_{0,1}\) estableció que las cuatro correlaciones eran cero y la alternativa \(H_{a,1}\) planteó que al menos una difería de cero.
 
 La secuencia de la bocamina 113 permite situar la primera hipótesis en un frente concreto. En la figura~\ref{fig:az9} se distinguen las tareas de habilitación interior y su ubicación antes de los trabajos de cierre de la labor.
 
@@ -931,9 +941,9 @@ Al excluir una zona por turno, el coeficiente de preparación con avance pondera
 La tabla~\ref{tab:az6} reúne las cuatro pruebas bilaterales de la hipótesis específica 1 y la decisión correspondiente a cada par.
 
 \cuadroInforme{tab:az6}{Correlaciones de Spearman para H1. Planificación y cumplimiento físico}{J{.19\linewidth}YJ{.22\linewidth}J{.22\linewidth}}{%
-\rowcolor[HTML]{DFEBF1}\textbf{Rho de Spearman} & \textbf{Estadístico} & \textbf{D1. Avance físico} & \textbf{D2. Hitos en plazo} \\
+\textbf{Rho de Spearman} & \textbf{Estadístico} & \textbf{D1. Avance físico} & \textbf{D2. Hitos en plazo} \\
 \midrule
-\rowcolor[HTML]{EEF4F6}\textbf{P1. Requisitos previos} & Coeficiente de correlación & 0,5767\textsuperscript{**} & 0,5638\textsuperscript{**} \\
+\textbf{P1. Requisitos previos} & Coeficiente de correlación & 0,5767\textsuperscript{**} & 0,5638\textsuperscript{**} \\
  & Sig. (bilateral) & 0,0006 & 0,0001 \\
  & N & 50 & 50 \\
  & IC 95 \% inferior & 0,3077 & 0,4332 \\
@@ -941,7 +951,7 @@ La tabla~\ref{tab:az6} reúne las cuatro pruebas bilaterales de la hipótesis es
  & Sig. ajustada (Holm) & 0,0060 & 0,0012 \\
  & Decisión por par & Rechazar \(H_0\) & Rechazar \(H_0\) \\
 \midrule
-\rowcolor[HTML]{EEF4F6}\textbf{P2. Acuerdos en plazo} & Coeficiente de correlación & 0,3900\textsuperscript{**} & 0,1990 \\
+\textbf{P2. Acuerdos en plazo} & Coeficiente de correlación & 0,3900\textsuperscript{**} & 0,1990 \\
  & Sig. (bilateral) & 0,0013 & 0,2493 \\
  & N & 50 & 50 \\
  & IC 95 \% inferior & 0,1818 & \(-\)0,2165 \\
@@ -950,12 +960,12 @@ La tabla~\ref{tab:az6} reúne las cuatro pruebas bilaterales de la hipótesis es
  & Decisión por par & Rechazar \(H_0\) & No rechazar \(H_0\) \\
 }{Sig. (bilateral) corresponde al remuestreo centrado de 9999 réplicas por zona. IC individual por percentiles. Los símbolos * y ** indican \(p<0{,}05\) y \(p<0{,}01\), respectivamente, antes del ajuste. La decisión se basa en \(p\) de Holm \(\leq 0{,}05\) para doce pruebas.}
 
-En los 50 componentes, el cumplimiento de los requisitos previos se asoció tanto con el avance ponderado (\(r_s=0{,}5767\)) como con la entrega oportuna de los hitos (\(r_s=0{,}5638\)). El cumplimiento de los acuerdos mostró una relación significativa con el avance (\(r_s=0{,}3900\)), aunque la evidencia fue insuficiente para establecer una asociación con la puntualidad de los hitos (\(p_{\mathrm{Holm}}=0{,}7479\)). Los tres pares significativos permitieron rechazar \(H_{0,1}\). La preparación del frente fue la práctica que guardó relación con las dos formas de medir el cumplimiento físico.
+La tabla~\ref{tab:az6} muestra que la preparación de las partidas (P1) se relacionó tanto con el avance ponderado (D1, \(r_s=0{,}5767\)) como con los hitos oportunos (D2, \(r_s=0{,}5638\)). El cumplimiento de los acuerdos (P2) también se asoció con el avance (\(r_s=0{,}3900\)), aunque la evidencia fue insuficiente para establecer una relación con la puntualidad de los hitos (\(p_{\mathrm{Holm}}=0{,}7479\)). Los tres pares significativos permitieron rechazar \(H_{0,1}\). Dentro de la planificación y coordinación, la preparación del frente fue la práctica que guardó relación con las dos medidas de cumplimiento físico.
 
 \detalleInforme{Relación del control y la verificación técnica con la conformidad técnico constructiva}
-La hipótesis nula \(H_{0,2}\) estableció que las cuatro correlaciones entre P3 y P4 por un lado y D3 y D4 por el otro eran iguales a cero. La alternativa \(H_{a,2}\) planteó que al menos una de ellas difería de cero. Con esta regla se examinó la relación del control y la verificación técnica con la conformidad técnico constructiva.
+Se examinó si el momento de la verificación se relacionó con la aceptación del lote completo o con el resultado de cada prueba. Para ello se cruzaron la realización oportuna de los ensayos (P3) y la inspección previa a la liberación (P4) con la conformidad inicial de lotes (D3) y de ensayos (D4). La hipótesis nula \(H_{0,2}\) estableció que las cuatro correlaciones eran cero y la alternativa \(H_{a,2}\) planteó que al menos una difería de cero.
 
-La segunda hipótesis examinó la relación entre la oportunidad de los controles y la aceptación inicial. En la figura~\ref{fig:az10} se muestra el depósito 66 junto con el detalle de los subdrenes, que permite reconocer la posición de los elementos sujetos a inspección antes de quedar cubiertos.
+En la figura~\ref{fig:az10} se muestra el depósito 66 junto con el detalle de los subdrenes, que permite reconocer la posición de los elementos sujetos a inspección antes de quedar cubiertos.
 
 \laminaInforme{fig:az10}{Depósito 66 y sección típica de subdrenes}{1}{azulmina-8.pdf}{Extracto de CESEL, Memoria descriptiva, figs. 3-50 y 3-51, pp. 73 y 74.}
 
@@ -974,9 +984,9 @@ Al retirar una zona por turno, la correlación entre inspección previa y acepta
 La tabla~\ref{tab:az7} reúne las cuatro pruebas bilaterales de la hipótesis específica 2 y la decisión correspondiente a cada par.
 
 \cuadroInforme{tab:az7}{Correlaciones de Spearman para H2. Verificación técnica y conformidad inicial}{J{.19\linewidth}YJ{.22\linewidth}J{.22\linewidth}}{%
-\rowcolor[HTML]{DFEBF1}\textbf{Rho de Spearman} & \textbf{Estadístico} & \textbf{D3. Lotes conformes} & \textbf{D4. Ensayos conformes} \\
+\textbf{Rho de Spearman} & \textbf{Estadístico} & \textbf{D3. Lotes conformes} & \textbf{D4. Ensayos conformes} \\
 \midrule
-\rowcolor[HTML]{EEF4F6}\textbf{P3. Ensayos oportunos} & Coeficiente de correlación & 0,4735\textsuperscript{**} & 0,4420\textsuperscript{**} \\
+\textbf{P3. Ensayos oportunos} & Coeficiente de correlación & 0,4735\textsuperscript{**} & 0,4420\textsuperscript{**} \\
  & Sig. (bilateral) & 0,0029 & 0,0032 \\
  & N & 50 & 50 \\
  & IC 95 \% inferior & 0,1647 & 0,1754 \\
@@ -984,7 +994,7 @@ La tabla~\ref{tab:az7} reúne las cuatro pruebas bilaterales de la hipótesis es
  & Sig. ajustada (Holm) & 0,0232 & 0,0232 \\
  & Decisión por par & Rechazar \(H_0\) & Rechazar \(H_0\) \\
 \midrule
-\rowcolor[HTML]{EEF4F6}\textbf{P4. Inspecciones previas} & Coeficiente de correlación & 0,5710\textsuperscript{**} & 0,5373\textsuperscript{*} \\
+\textbf{P4. Inspecciones previas} & Coeficiente de correlación & 0,5710\textsuperscript{**} & 0,5373\textsuperscript{*} \\
  & Sig. (bilateral) & 0,0001 & 0,0145 \\
  & N & 50 & 50 \\
  & IC 95 \% inferior & 0,4280 & 0,0805 \\
@@ -993,12 +1003,12 @@ La tabla~\ref{tab:az7} reúne las cuatro pruebas bilaterales de la hipótesis es
  & Decisión por par & Rechazar \(H_0\) & No rechazar \(H_0\) \\
 }{Sig. (bilateral) corresponde al remuestreo centrado de 9999 réplicas por zona. IC individual por percentiles. Los símbolos * y ** indican \(p<0{,}05\) y \(p<0{,}01\), respectivamente, antes del ajuste. La decisión se basa en \(p\) de Holm \(\leq 0{,}05\) para doce pruebas.}
 
-La asociación más alta de esta dimensión se observó entre las inspecciones previas a la liberación y la aceptación inicial de los lotes (\(r_s=0{,}5710\)). Al considerar la conformidad de los ensayos, el coeficiente también fue positivo (\(r_s=0{,}5373\)), pero la probabilidad bilateral pasó de 0,0145 a 0,0725 tras el ajuste de Holm. La oportunidad de los ensayos, en cambio, se relacionó significativamente con ambas medidas de conformidad. En conjunto, tres de los cuatro cruces sustentaron el rechazo de \(H_{0,2}\).
+La tabla~\ref{tab:az7} muestra que la asociación más alta de la dimensión de verificación técnica correspondió al cruce entre las inspecciones previas a la liberación (P4) y la aceptación inicial de los lotes (D3), con \(r_s=0{,}5710\). Al relacionar las mismas inspecciones con la conformidad inicial de ensayos (D4), el coeficiente fue positivo, pero la probabilidad bilateral pasó de 0,0145 a 0,0725 tras el ajuste de Holm. La oportunidad de los ensayos (P3) sí mantuvo una asociación significativa con ambas medidas de conformidad. Estos tres resultados sustentaron el rechazo de \(H_{0,2}\) y mostraron que la relación de la inspección con el desempeño dependió de la unidad de aceptación examinada.
 
 \detalleInforme{Relación de la gestión de deficiencias y la trazabilidad con la ejecución sin retrabajo}
-La hipótesis nula \(H_{0,3}\) estableció que las cuatro correlaciones entre P5 y P6 por un lado y D5 y D6 por el otro eran iguales a cero. La alternativa \(H_{a,3}\) planteó que al menos una de ellas difería de cero. Con esta regla se examinó la relación de la gestión de deficiencias y trazabilidad con la ejecución sin retrabajo.
+Se examinó si la gestión de deficiencias se relacionó con la frecuencia de las correcciones o con la extensión del trabajo afectado. Para ello se cruzaron la integridad de los registros (P5) y la verificación de acciones correctivas dentro del plazo (P6) con la proporción de lotes sin retrabajo (D5) y la cantidad ponderada de trabajo conservado (D6). La hipótesis nula \(H_{0,3}\) estableció que las cuatro correlaciones eran cero y la alternativa \(H_{a,3}\) planteó que al menos una difería de cero.
 
-La tercera hipótesis relacionó la integridad del registro y la oportunidad de la verificación con el trabajo que permaneció libre de correcciones. La figura~\ref{fig:az12} presenta el tratamiento previsto para una deficiencia desde su identificación hasta la comprobación de la actuación adoptada.
+La figura~\ref{fig:az12} presenta el tratamiento previsto para una deficiencia desde su identificación hasta la comprobación de la actuación adoptada.
 
 \laminaInforme{fig:az12}{Tratamiento de las deficiencias del trabajo}{2}{azulmina-4.pdf}{Extracto de CESEL, Manual de CQA, apartado 12, p. 38.}
 
@@ -1017,9 +1027,9 @@ El informe diario permite situar cada observación en la secuencia de trabajo de
 La tabla~\ref{tab:az8} reúne las cuatro pruebas bilaterales de la hipótesis específica 3 y la decisión correspondiente a cada par.
 
 \cuadroInforme{tab:az8}{Correlaciones de Spearman para H3. Trazabilidad y ejecución sin retrabajo}{J{.19\linewidth}YJ{.22\linewidth}J{.22\linewidth}}{%
-\rowcolor[HTML]{DFEBF1}\textbf{Rho de Spearman} & \textbf{Estadístico} & \textbf{D5. Lotes sin retrabajo} & \textbf{D6. Metrado sin retrabajo} \\
+\textbf{Rho de Spearman} & \textbf{Estadístico} & \textbf{D5. Lotes sin retrabajo} & \textbf{D6. Metrado sin retrabajo} \\
 \midrule
-\rowcolor[HTML]{EEF4F6}\textbf{P5. Registros completos} & Coeficiente de correlación & \(-\)0,3891\textsuperscript{**} & \(-\)0,2758\textsuperscript{*} \\
+\textbf{P5. Registros completos} & Coeficiente de correlación & \(-\)0,3891\textsuperscript{**} & \(-\)0,2758\textsuperscript{*} \\
  & Sig. (bilateral) & 0,0059 & 0,0162 \\
  & N & 50 & 50 \\
  & IC 95 \% inferior & \(-\)0,5549 & \(-\)0,4895 \\
@@ -1027,7 +1037,7 @@ La tabla~\ref{tab:az8} reúne las cuatro pruebas bilaterales de la hipótesis es
  & Sig. ajustada (Holm) & 0,0354 & 0,0725 \\
  & Decisión por par & Rechazar \(H_0\) & No rechazar \(H_0\) \\
 \midrule
-\rowcolor[HTML]{EEF4F6}\textbf{P6. Acciones en plazo} & Coeficiente de correlación & \(-\)0,0930 & \(-\)0,0236 \\
+\textbf{P6. Acciones en plazo} & Coeficiente de correlación & \(-\)0,0930 & \(-\)0,0236 \\
  & Sig. (bilateral) & 0,3557 & 0,7704 \\
  & N & 50 & 50 \\
  & IC 95 \% inferior & \(-\)0,2700 & \(-\)0,2433 \\
@@ -1036,7 +1046,7 @@ La tabla~\ref{tab:az8} reúne las cuatro pruebas bilaterales de la hipótesis es
  & Decisión por par & No rechazar \(H_0\) & No rechazar \(H_0\) \\
 }{Sig. (bilateral) corresponde al remuestreo centrado de 9999 réplicas por zona. IC individual por percentiles. Los símbolos * y ** indican \(p<0{,}05\) y \(p<0{,}01\), respectivamente, antes del ajuste. La decisión se basa en \(p\) de Holm \(\leq 0{,}05\) para doce pruebas.}
 
-Los componentes con registros más completos tendieron a presentar una menor proporción de lotes sin retrabajo (\(r_s=-0{,}3891\), \(p_{\mathrm{Holm}}=0{,}0354\)). Esta asociación inversa fue la única que sustentó el rechazo de \(H_{0,3}\). Al considerar la cantidad de trabajo conservada a precios base, la relación perdió significación después del ajuste (\(p_{\mathrm{Holm}}=0{,}0725\)). El hallazgo se circunscribió, por tanto, a la frecuencia de lotes afectados. El corte anual impide determinar si la mayor actividad documental precedió a las correcciones o surgió al registrarlas.
+La tabla~\ref{tab:az8} muestra que los componentes con mayor proporción de registros completos (P5) tendieron a presentar una menor proporción de lotes sin retrabajo (D5), con \(r_s=-0{,}3891\) y \(p_{\mathrm{Holm}}=0{,}0354\). Este par sustentó el rechazo de \(H_{0,3}\). Al medir el trabajo conservado según las cantidades ponderadas a precios base (D6), el valor ajustado ascendió a 0,0725. Tampoco se encontró evidencia suficiente de asociación entre la verificación oportuna de las acciones correctivas (P6) y las dos medidas de retrabajo. El hallazgo se circunscribió a la frecuencia de lotes afectados y el corte anual impidió establecer si el registro precedió a la corrección o surgió al documentarla.
 
 \seccionInforme{Contrastación de la hipótesis general}
 La hipótesis nula general estableció que las doce correlaciones eran simultáneamente iguales a cero. La alternativa admitió que al menos una fuera distinta de cero. La primera comparación de Holm evaluó esa nulidad global mediante la menor probabilidad bilateral de la familia. Para los doce pares, el cálculo fue
@@ -1057,7 +1067,7 @@ Dos pares ilustran la importancia de distinguir la estimación individual de la 
 La tabla~\ref{tab:az9} resume la prueba conjunta y distingue los pares que sustentaron el rechazo de cada hipótesis nula. La significación global se obtuvo en el primer paso de Holm.
 
 \cuadroInforme{tab:az9}{Resumen de los contrastes de Spearman y prueba de la hipótesis general}{Yrrrr}{%
-\rowcolor[HTML]{DFEBF1}\textbf{Estadístico} & \textbf{H1} & \textbf{H2} & \textbf{H3} & \textbf{General}\\\midrule
+\textbf{Estadístico} & \textbf{H1} & \textbf{H2} & \textbf{H3} & \textbf{General}\\\midrule
 N de componentes & 50 & 50 & 50 & 50 \\
 Correlaciones evaluadas & 4 & 4 & 4 & 12 \\
 Menor Sig. (bilateral) & 0,0001 & 0,0001 & 0,0059 & 0,0001 \\
@@ -1065,10 +1075,10 @@ Menor Sig. ajustada (Holm) & 0,0012 & 0,0012 & 0,0354 & 0,0012 \\
 Positivas significativas & 3 & 3 & 0 & 6 \\
 Inversas significativas & 0 & 0 & 1 & 1 \\
 Sin significación ajustada & 1 & 1 & 3 & 5 \\
-\rowcolor[HTML]{EEF4F6}Rechazo de la nulidad conjunta & Sí & Sí & Sí & Sí \\
+Rechazo de la nulidad conjunta & Sí & Sí & Sí & Sí \\
 }{La columna general integra los doce pares medidos en los mismos 50 componentes. Cada hipótesis específica se evaluó con el menor valor ajustado de sus cuatro pares dentro de la familia completa. La significación global de 0,0012 corresponde a la nulidad simultánea de las doce correlaciones.}
 
-La prueba conjunta permitió rechazar la hipótesis nula general (\(p_{\mathrm{global}}=0{,}0012\)). De las siete asociaciones significativas, seis fueron positivas y correspondieron a la planificación y a la verificación técnica. La séptima vinculó de manera inversa la integridad documental con la proporción de lotes sin retrabajo. En el escenario analizado, la relación entre el sistema de calidad y el desempeño dependió de la práctica examinada y de la unidad empleada para medir el resultado. Esta diferencia orientó la propuesta hacia controles específicos para el inicio de las partidas, la liberación de los lotes y el seguimiento de las correcciones.
+La tabla~\ref{tab:az9} resume la evidencia que permitió rechazar la hipótesis nula general (\(p_{\mathrm{global}}=0{,}0012\)). La dimensión de planificación y coordinación aportó tres asociaciones positivas con el cumplimiento físico, y la verificación técnica aportó otras tres con la conformidad inicial. En la gestión de deficiencias y trazabilidad, la única asociación significativa fue inversa y correspondió a P5 con D5. La relación entre la aplicación del sistema de calidad y el desempeño técnico operativo tuvo, por tanto, distinta dirección según la práctica y el resultado examinados. La probabilidad conjunta expresa la evidencia contra la nulidad de los doce pares y la magnitud de cada relación se interpreta mediante su propio coeficiente.
 
 \seccionInforme{Propuesta de modelo de control de calidad}
 \detalleInforme{Diagnóstico de las brechas de cumplimiento}
@@ -1103,7 +1113,7 @@ D5 & Lotes & 1~209 & 1~313 & 104 & 92,08 & 7,92 \\
 D6 & S/ & 15~669~427,43 & 16~085~904,06 & 416~476,63 & 97,41 & 2,59 \\
 }{Los porcentajes se calcularon sobre los totales agrupados. En D1 y D6 se valorizaron las cantidades con los precios base.}
 
-Los acuerdos presentaron la mayor brecha relativa entre las prácticas de calidad. De los 724 compromisos, 167 quedaron fuera del plazo, equivalentes al 23,07\,\%. En las acciones correctivas, la diferencia alcanzó 64 de 316 verificaciones exigibles, es decir, 20,25\,\%. Estos dos resultados orientaron la asignación de fechas de vencimiento y responsables en el seguimiento de las obligaciones.
+La tabla~\ref{tab:az10} muestra que la mayor brecha relativa del sistema de calidad correspondió a los acuerdos de coordinación (P2), con 167 de 724 compromisos fuera de plazo (23,07\,\%). En la gestión de deficiencias, 64 de 316 acciones correctivas quedaron fuera del plazo de verificación (P6, 20,25\,\%). Aunque ambas prácticas requieren seguimiento de vencimientos, la primera se refiere a compromisos de coordinación y la segunda a la comprobación de que una deficiencia recibió atención.
 
 La preparación concentró el mayor número de requisitos sin atención oportuna. Para dimensionar el trabajo de revisión interesó conservar los 740 casos junto con la tasa relativa, pues el volumen de verificaciones que debe atender el equipo depende de la cantidad de partidas. En la inspección, la diferencia fue de 147 actuaciones previas a la liberación, sobre un total de 1313 exigibles. El registro del momento de inspección se incorporó al punto de decisión que precede a la continuidad del trabajo.
 
@@ -1129,7 +1139,7 @@ Corrección\newline P6 · D6 & Contratista e ingeniero & Aviso inmediato y verif
 Cierre\newline D1 a D6 & Supervisión y costos & Por lote y al corte mensual. Exigir liberación documentada y conciliar metrados. Devolver diferencias a revisión. & Acta y consolidado mensual \\
 }{QC designa el control de calidad y CQA, el aseguramiento de calidad de la construcción. Los pares expresan responsabilidades de seguimiento.}
 
-Los pares de indicadores de la matriz señalan qué información se consulta en cada etapa. El seguimiento de los acuerdos junto con las fechas de los hitos se mantuvo por su utilidad para localizar vencimientos. En el contraste estadístico, esa relación fue una de las cinco que quedaron por encima del umbral de significación. Su inclusión en el modelo obedece a la necesidad operativa de identificar al responsable de resolver un compromiso antes de la entrega.
+La tabla~\ref{tab:az11} presenta los pares de indicadores que orientan las decisiones de cada responsable. En la coordinación, el residente consulta los acuerdos vencidos (P2) junto con los hitos del programa (D2) para localizar compromisos que requieren atención. La utilidad de esa revisión es operativa, pues el contraste de P2 con D2 careció de significación estadística. En la inspección, la asociación entre P4 y D3 respaldó el examen conjunto de la fecha de control y el primer dictamen del lote. En ambos casos, la decisión de obra se apoya en la evidencia del frente correspondiente.
 
 \detalleInforme{Funcionamiento del modelo}
 El flujo comienza con la revisión de los cuatro requisitos de la partida. Cuando falta una autorización, el responsable de planificación identifica la condición abierta, asigna la atención y registra la fecha de la nueva revisión. La figura~\ref{fig:az16} muestra las decisiones que conducen a la liberación del lote y los puntos a los que retorna el expediente de control cuando se detecta una observación.
@@ -1161,9 +1171,9 @@ OE4 & Modelo de control & Siete etapas articuladas en cuatro fases de control. &
 OG · HG & Sistema de calidad y desempeño & 7 de 12 pares significativos, seis positivos y uno inverso. & Se rechaza la nulidad global en los casos analizados. \\
 }{OE corresponde al objetivo específico y OG al objetivo general. Los contrastes corresponden al escenario anual.}
 
-Las tasas de cumplimiento y los indicadores de desempeño del escenario compartieron un factor por dimensión, según el procedimiento del capítulo III. La inferencia se circunscribe a esa configuración y a las once zonas empleadas como bloques. La evaluación empírica de las relaciones en obra requeriría registros independientes de ejecución.
+La tabla~\ref{tab:az12} sintetiza cómo los resultados de los tres objetivos correlacionales orientaron la formulación del modelo. La relación de la preparación con el avance y los hitos fundamentó la revisión de requisitos antes del inicio. La asociación de los ensayos oportunos con la conformidad inicial orientó el control previo a la liberación. Por su parte, la relación inversa entre integridad documental y lotes sin retrabajo motivó la separación del historial de la deficiencia y del registro de las cantidades corregidas.
 
-El resultado general mostró que la relación entre las prácticas de calidad y el desempeño varió según la decisión examinada. La preparación se asoció con las dos medidas de cumplimiento físico y la oportunidad de los ensayos con ambas medidas de conformidad. En el seguimiento de las deficiencias, la relación significativa se concentró en la integridad de los registros y la proporción de lotes sin retrabajo, con dirección inversa.
+Las tasas de cumplimiento y los indicadores de desempeño del escenario compartieron un factor por dimensión, según el procedimiento del capítulo III. La inferencia se circunscribe a esa configuración y a las once zonas empleadas como bloques. La evaluación empírica de las relaciones en obra requeriría registros independientes de ejecución.
 
 El cuarto objetivo se cumplió con la formulación del modelo. La propuesta conserva la primera decisión sobre el lote, identifica las cantidades que requirieron una nueva intervención y asigna la verificación de cada obligación a un responsable. Su alcance se circunscribe a la organización del control de calidad del cierre de Azulmina bajo las condiciones descritas en el estudio.
 
