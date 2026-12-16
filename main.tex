@@ -412,24 +412,260 @@ Una no conformidad es el incumplimiento de un requisito aplicable al trabajo, al
 \temaInforme{Trazabilidad}
 La trazabilidad es la capacidad de reconstruir la historia de una unidad de trabajo mediante identificadores que enlazan las actuaciones y los documentos correspondientes. En la gestión de calidad de la construcción, los informes de control y el seguimiento de las deficiencias proporcionan la secuencia necesaria para revisar las decisiones adoptadas en obra (USACE \& NAVFAC, 2020). En Azulmina se examina si cada registro permite localizar el componente, la partida y el lote, situar temporalmente el control, reconocer el criterio aplicado, consultar el resultado y determinar quién lo emitió. Cuando existe una corrección, la referencia al registro inicial permite seguir la actuación hasta su verificación y distinguir las sucesivas versiones del documento de las intervenciones físicas realizadas sobre el mismo sector de la obra.
 
+\separadorInforme{CAPÍTULO III}{METODOLOGÍA}
+\capituloInforme{Metodología}
+El estudio examinó la relación entre la aplicación del sistema de control y aseguramiento de calidad y el desempeño técnico operativo del cierre de Azulmina, Pasco. La identificación de cada componente permitió reunir las partidas que le correspondían y conservar una misma unidad de comparación desde la preparación del trabajo hasta la evaluación de las correcciones. El período de referencia comprendió del 1 de enero al 31 de diciembre de 2025.
+
+\seccionInforme{Material}
+El material documental comprendió la memoria descriptiva, el inventario de componentes, las especificaciones técnicas, el manual de aseguramiento de calidad de la construcción y los cronogramas detallado y valorizado de Azulmina 1 y 2. La memoria proporcionó la relación entre los códigos MINEM y las denominaciones de las intervenciones. A partir de esa correspondencia se localizaron los rubros del presupuesto asociados a cada labor, depósito o instalación y se distinguieron los trabajos comunes a varios frentes.
+
+El cronograma detallado permitió situar las actividades dentro de la secuencia prevista para el cierre. Del cronograma valorizado se extrajeron el ítem, la descripción de la partida, la unidad, el metrado de referencia y el precio unitario. Las dos copias de la programación valorizada se trataron como una misma fuente. Se conservó la referencia a la revisión de origen y se distinguió el horizonte completo del programa del período anual empleado en los cálculos, según el criterio de comparación con una línea base común desarrollado por la GAO (2015).
+
+Las especificaciones y el manual de calidad sirvieron para identificar las obligaciones previas al inicio de las partidas y los puntos de inspección. En particular, se distinguió la función de un protocolo de primera aceptación de la que corresponde a la constancia de atención de una deficiencia. Esta separación siguió la secuencia de preparación, comprobación inicial y seguimiento descrita por USACE y NAVFAC (2020).
+
+La información se organizó en un libro de cálculo con hojas vinculadas por código. El inventario y las partidas conservaron el detalle del proyecto, mientras que las hojas de controles y desempeño reunieron las cantidades anuales del escenario de análisis. Para el procesamiento se utilizaron Python, las bibliotecas NumPy y SciPy y la herramienta openpyxl para leer y contrastar las celdas del libro. En la figura~\ref{fig:material-az} se muestra la procedencia de la información y el nivel de detalle de cada conjunto.
+
+\figuraInforme{fig:material-az}{Fuentes del proyecto, instrumentos y niveles de registro del cierre de Azulmina}
+
+La lectura de la figura comienza con el inventario, del cual parte la identificación física del componente. Los ítems aportan los metrados y precios necesarios para la ponderación, en tanto que los recuentos de controles y decisiones de aceptación ingresan por separado. Ambas rutas confluyen en la fila anual del componente. Esta disposición permitió comprobar los importes desde las partidas y los porcentajes desde sus respectivos numeradores y denominadores.
+
+\seccionInforme{Población}
+La población estuvo conformada por los 68 componentes comprendidos en el cierre de la exunidad minera Azulmina 1 y 2, en el ámbito de Santa Ana de Tusi y Chango, provincia de Daniel Alcides Carrión, departamento de Pasco. La intervención abarcó bocaminas, desmontes, depósitos de relaves, instalaciones de procesamiento y otras estructuras vinculadas con la actividad minera (AMSAC, 2026).
+
+La pertenencia al proyecto y la identificación mediante un código MINEM constituyeron los atributos comunes del marco poblacional. Al delimitarlo se mantuvo la distinción entre el pasivo identificado en el inventario y las obras previstas para atenderlo. Un depósito podía comprender trabajos de movimiento de tierras, conducción de agua y acondicionamiento de superficies, cada uno con una unidad de medida y una secuencia de control propias.
+
+La unidad de análisis fue el componente físico. Cuando varios rubros correspondían al mismo código, se reunieron bajo su identificación principal para que la diversidad de soluciones constructivas conservara su expresión en las cantidades sin aumentar el número de casos. El período anual delimitó las mediciones de las dos variables y dejó inalterada la identificación de los componentes del inventario.
+
+Las unidades de observación documental fueron las entradas del inventario y los renglones de partida del cronograma. Para los controles y el desempeño se dispuso de recuentos consolidados por componente. Los lotes, ensayos, acuerdos e hitos constituyeron las unidades de conteo de los respectivos indicadores. Esta distinción permitió precisar qué información intervenía en cada porcentaje y qué unidad aportaba una observación al análisis de la relación entre variables.
+
+\seccionInforme{Muestra}
+La muestra comprendió 50 componentes. La selección fue no probabilística por criterios, con un tamaño fijado en el diseño del estudio y una regla de ordenamiento que permitió reproducir la composición del conjunto. En este tipo de selección, el alcance de las conclusiones depende de las características de las unidades incorporadas y de los criterios empleados para identificarlas (Otzen \& Manterola, 2017).
+
+Se consideraron como condiciones de inclusión el código único, la presencia de partidas individualizables, la actividad asignada al período de 2025, la disponibilidad de cantidades programadas comparables y la cobertura de los controles, la aceptación inicial y el retrabajo. La correspondencia entre inventario y programación se comprobó mediante los rubros del proyecto. Para las condiciones relativas a la ejecución anual se adoptó la elegibilidad prevista en la construcción del caso.
+
+Se ordenaron los códigos MINEM de menor a mayor y se tomaron los primeros 50, desde el código 5 hasta el 14310. Los demás componentes permanecieron en el inventario para conservar la diferencia entre el universo del proyecto y el conjunto analizado. Se excluyeron de la asignación individual las actividades generales cuya distribución entre componentes habría requerido una regla adicional de reparto. Los subcomponentes se integraron en el registro del código principal.
+
+El tamaño respondió al número de casos establecido para desarrollar la comparación entre componentes. Por tratarse de una selección determinística, la fracción que representan los 50 códigos dentro del inventario carece de una interpretación en términos de margen de error muestral. El orden numérico pudo favorecer la inclusión de ciertos grupos de pasivos si la codificación guardaba relación con su ubicación o su tipo.
+
+Al finalizar el cotejo se conservaron los 50 componentes en los doce contrastes. Cada fila reunió los dos conjuntos de indicadores y el identificador de zona necesario para el análisis de la dependencia entre observaciones.
+
+\seccionInforme{Técnicas e instrumentos de recolección de datos}
+\detalleInforme{Técnica de análisis documental}
+El análisis documental se aplicó al inventario, la programación y los requisitos de calidad del cierre. La lectura se organizó por código MINEM y, dentro de cada código, por ítem de obra. Se conservó la unidad original de cada partida antes de combinar sus cantidades con las de otros trabajos. En los documentos técnicos se identificaron las condiciones que debían estar satisfechas al inicio y las verificaciones asociadas a la liberación de los lotes.
+
+La matriz de operacionalización de la tabla~\ref{tab:operacion} orientó la distribución de los campos entre tres instrumentos. La ficha de extracción conservó el detalle físico y económico de la partida. La lista de cotejo organizó los recuentos de obligaciones y su cumplimiento. La matriz de desempeño reunió las cantidades y las decisiones técnicas utilizadas para evaluar los resultados de ejecución. Los tres instrumentos compartieron el código del componente y se consolidaron al cierre del período anual.
+
+\detalleInforme{Instrumento 1. Ficha de extracción documental}
+La ficha se utilizó para relacionar las cantidades de trabajo con las obligaciones de control de los tres primeros objetivos específicos. La unidad de registro fue la partida individualizada por la combinación del código MINEM y el ítem del cronograma. El formato comprendió doce campos distribuidos en tres bloques. En la figura~\ref{fig:ficha-az} se muestra la disposición de los campos que permitieron seguir cada partida desde el programa hasta la determinación de la cantidad conservada sin retrabajo.
+
+\figuraInforme{fig:ficha-az}{Instrumento 1. Ficha de extracción documental de partidas, metrados y precios base}
+
+El primer bloque reunió seis campos de identificación y referencia, correspondientes al código, el ítem, la descripción, la unidad, el metrado base y el precio unitario. El segundo comprendió las cantidades programada, ejecutada y corregida del período. En el tercero se calcularon los importes a precios base del trabajo previsto, realizado y conservado sin corrección. Los códigos se trataron como identificadores nominales y las cantidades se registraron en escala de razón.
+
+Se comprobó que la cantidad corregida estuviera comprendida entre cero y el metrado ejecutado. Para cada partida se multiplicaron las cantidades por el mismo precio unitario y se redondearon a céntimos los tres importes antes de sumarlos por componente. La ficha proporcionó los totales necesarios para calcular el avance ponderado y la ejecución sin retrabajo. En la comparación estadística se conservó la precisión de los cocientes obtenidos de esos totales.
+
+\detalleInforme{Instrumento 2. Lista de cotejo}
+La lista de cotejo midió la aplicación del sistema de control y aseguramiento de calidad. Se organizó en tres bloques, uno por dimensión, con dos criterios cuantificables en cada bloque. El código y el número de partidas precedieron a seis pares de campos que recogieron el recuento favorable y el universo exigible. En la figura~\ref{fig:cotejo-az} se presenta la organización de los catorce campos del instrumento.
+
+\figuraInforme{fig:cotejo-az}{Instrumento 2. Lista de cotejo de planificación, verificación técnica y gestión de deficiencias}
+
+El primer bloque atendió al objetivo de planificación y coordinación. Para cada partida se consideraron la vigencia de planos y especificaciones, la aprobación del procedimiento, la disponibilidad del frente autorizado y el plan de inspección y ensayos con responsables definidos. El cumplimiento de acuerdos se evaluó según el plazo correspondiente a cada compromiso. Los indicadores se expresaron en porcentaje mediante las siguientes relaciones.
+
+\[
+ P_1=100\,\frac{R_c}{4N_p},\qquad P_2=100\,\frac{A_p}{A_e}.
+\]
+\(R_c\) representa los requisitos satisfechos antes del inicio de las \(N_p\) partidas. \(A_p\) y \(A_e\) representan los acuerdos cumplidos en plazo y los exigibles, respectivamente. Un valor mayor indica una preparación más completa o una atención más oportuna de los compromisos.
+
+El segundo bloque correspondió al objetivo de control y verificación técnica. Se distinguieron la oportunidad del ensayo y la precedencia de la inspección respecto de la liberación.
+\[
+ P_3=100\,\frac{E_o}{E_r},\qquad P_4=100\,\frac{I_a}{I_r}.
+\]
+\(E_o\) y \(E_r\) son los ensayos oportunos y requeridos. \(I_a\) e \(I_r\) son las inspecciones anteriores a la liberación y las requeridas. Un porcentaje alto expresa mayor cobertura del control en el momento previsto.
+
+El tercer bloque atendió al objetivo de gestión de deficiencias y trazabilidad. Se exigieron cinco campos para considerar completo un registro, según la identificación, el momento del control, el criterio técnico, el resultado con su soporte y el responsable definidos en el capítulo II.
+\[
+ P_5=100\,\frac{F_c}{F_e},\qquad P_6=100\,\frac{C_p}{C_e}.
+\]
+\(F_c\) y \(F_e\) designan los registros completos y exigibles. \(C_p\) y \(C_e\) corresponden a las acciones correctivas verificadas en plazo y a las exigibles. Los valores altos representan mayor integridad documental y oportunidad de verificación, respectivamente.
+
+\detalleInforme{Instrumento 3. Matriz de desempeño}
+La matriz reunió el código del componente y doce campos numéricos ordenados en tres bloques. Cada bloque respondió a uno de los tres objetivos de asociación. En la figura~\ref{fig:desempeno-az} se muestra cómo se combinaron los importes de la ficha con los recuentos de hitos, lotes y ensayos.
+
+\figuraInforme{fig:desempeno-az}{Instrumento 3. Matriz de desempeño técnico operativo por componente}
+
+El primer bloque midió el cumplimiento físico programado mediante el avance ponderado y la oportunidad de los hitos.
+\[
+ D_1=100\,\frac{\sum_j q_{ej}p_{bj}}{\sum_j q_{pj}p_{bj}},\qquad
+ D_2=100\,\frac{H_p}{H_t}.
+\]
+Para cada partida \(j\), \(q_{ej}\) y \(q_{pj}\) representan los metrados ejecutado y programado en su unidad original, y \(p_{bj}\) es el precio base en soles por unidad. Cada suma reúne los importes redondeados por partida. \(H_p\) identifica los hitos cumplidos en plazo y \(H_t\), los previstos.
+
+El segundo bloque distinguió la conformidad inicial del lote de la obtenida en cada ensayo, de acuerdo con la diferencia entre unidad de aceptación y determinación individual desarrollada por Burati et al. (2003).
+\[
+ D_3=100\,\frac{L_c}{L_i},\qquad D_4=100\,\frac{E_c}{E_i}.
+\]
+\(L_c\) y \(L_i\) representan los lotes conformes y evaluados en primera instancia. \(E_c\) y \(E_i\) corresponden a los ensayos iniciales conformes y válidos. El recuento se refirió a la primera decisión válida de cada lote y dejó los reensayos fuera de la medida inicial.
+
+El tercer bloque midió la ejecución libre de retrabajo por frecuencia de lotes y por cantidad ponderada.
+\[
+ D_5=100\,\frac{L_s}{L_t},\qquad
+ D_6=100\,\frac{\sum_j (q_{ej}-q_{rj})p_{bj}}{\sum_j q_{ej}p_{bj}}.
+\]
+\(L_s\) representa los lotes sin retrabajo, \(L_t\) los lotes con seguimiento y \(q_{rj}\) el metrado corregido de la partida \(j\). Un valor mayor expresa una proporción superior de trabajo conservado.
+
+\detalleInforme{Consistencia de los instrumentos}
+Los doce indicadores se expresaron en escala de razón entre 0 y 100\,\%. Para \(D_1\) este límite obedeció a la restricción del metrado ejecutado al programa anual del caso. Se definió como no calculable todo cociente con denominador nulo. Se comprobó la correspondencia de los códigos entre instrumentos y se reprodujeron los 600 cocientes desde sus cantidades de origen. Los seis pares de cada variable conservaron su significado individual durante el análisis.
+
+Para revisar la consistencia se contrastó el número de partidas con el total de requisitos exigibles y se cotejaron los lotes evaluados con los que tenían seguimiento. Las comprobaciones se refirieron a la integridad de los registros y a la reproducción de las operaciones. Una inspección oportuna y una acción correctiva verificada representan obligaciones diferentes, por lo que cada una se calificó respecto de su propio universo.
+
+\seccionInforme{Procedimientos}
+\detalleInforme{Organización del trabajo}
+La revisión comenzó con la identificación de la versión de los documentos que definían el alcance de las intervenciones. El inventario sirvió de punto de entrada para localizar los rubros de cada componente en la programación valorizada. Se mantuvo el código original al recorrer los distintos niveles del presupuesto y se separaron los encabezados de agrupación de las partidas que tenían cantidad, unidad y precio propios.
+
+En la extracción se distinguieron tres niveles de información. El primero describió el objeto físico de cierre mediante el código y la denominación de la intervención. El segundo recogió las partidas y sus cantidades. El tercero reunió los conteos anuales necesarios para medir las obligaciones de calidad y las decisiones de aceptación. La separación permitió reconocer en qué nivel debía resolverse una diferencia antes de incorporarla al cálculo del indicador.
+
+El cotejo de una partida se inició con la lectura de su unidad de medida. Se verificó el producto del metrado base por el precio unitario frente al importe consignado y se revisó su pertenencia al rubro del componente. Se conservaron los ítems que permitían reconstruir el subtotal y se evitó sumar nuevamente el valor del rubro al que pertenecían. Esta precaución fue especialmente importante cuando un mismo pasivo comprendía varias obras auxiliares.
+
+La comprobación de las unidades se realizó dentro de cada partida antes de consolidar los importes. Cuando un rubro reunía excavaciones y coberturas, los volúmenes y las superficies conservaron sus respectivas unidades. La ponderación se aplicó al final de esa revisión para evitar que la suma de cantidades heterogéneas alterara la lectura del avance.
+
+Una vez reunidos los recuentos, se comprobó que el total de controles exigibles correspondiera al universo utilizado en la lista de cotejo. La revisión de los primeros resultados se realizó sobre los recuentos de lotes y de ensayos por separado. Para la ejecución sin retrabajo se compararon las cantidades corregidas con las ejecutadas antes de efectuar la ponderación. En la figura~\ref{fig:fases-az} se presenta la secuencia que condujo desde la identificación de los componentes hasta la formulación de la propuesta.
+
+\figuraInforme{fig:fases-az}{Secuencia de integración, control de consistencia y análisis de los componentes}
+
+La figura distingue el punto en que concluyó la revisión de partidas del momento en que se consolidaron los indicadores. Hasta el primero, las diferencias de unidad o de importe se resolvieron en el ítem de origen. A partir del segundo, las verificaciones se concentraron en la correspondencia entre los dos conjuntos de porcentajes del mismo código. La matriz resultante se utilizó para los tres objetivos de asociación y para identificar las obligaciones que requerían atención en el modelo de control.
+
+\detalleInforme{Etapas de la ejecución metodológica}
+\temaInforme{Primera etapa. Delimitación del inventario}
+Se relacionaron los códigos MINEM con los identificadores empleados en la memoria descriptiva y con los rubros de la programación. Cuando un código comprendía varias intervenciones, se conservó una fila de inventario con todas sus referencias. El desvío general identificado con el ítem 05.01.01 quedó fuera del cómputo individual. El producto de esta etapa fue una relación de componentes que distinguió el universo del cierre de la selección anual e identificó la zona de cada caso a partir del primer rubro asociado.
+
+\temaInforme{Segunda etapa. Preparación de las cantidades anuales}
+La ficha de extracción reunió 1073 partidas. Para representar el programa de 2025 se aplicó a las cantidades base de cada componente una fracción común comprendida entre 35 y 100\,\%, obtenida de una distribución uniforme. Se redondearon los metrados a centésimas y se fijó como mínimo una centésima de la unidad de partida. El avance de cada ítem se restringió al intervalo comprendido entre el 40 y el 100\,\% de lo programado antes del redondeo. La comparación entre cantidades utilizó el precio original del ítem en ambos términos.
+
+\temaInforme{Tercera etapa. Construcción de los recuentos}
+Se emplearon tres factores normales estándar independientes por componente, uno para cada relación dimensional, con el fin de representar la variación compartida entre las prácticas de calidad y los resultados asociados. Las probabilidades de cumplimiento se obtuvieron al sumar a cada tasa de referencia el factor correspondiente multiplicado por 0,065 y una perturbación normal de desviación estándar 0,035. Las probabilidades se acotaron entre 0,52 y 0,993 antes de obtener los recuentos binomiales. Se utilizó el generador PCG64 de NumPy con semilla 2025. La especificación del mecanismo de generación permitió diferenciar los parámetros del ejercicio de las cantidades recuperadas del expediente (Morris et al., 2019).
+
+Las tasas de referencia de \(P_1\) a \(P_6\) fueron 0,87, 0,80, 0,85, 0,87, 0,90 y 0,78, respectivamente. Para el avance se empleó 0,90 y para los hitos, 0,81. La conformidad inicial de lotes y ensayos partió de 0,86 y 0,91. La probabilidad de retrabajo partió de 0,52 con el signo del tercer factor invertido.
+
+Se asignaron entre dos y siete lotes adicionales al número de partidas de cada componente y una inspección por lote. Los ensayos comprendieron el número de lotes más un incremento entero entre uno y ese mismo número. Los lotes con retrabajo procedieron de los que carecían de conformidad inicial. Para las partidas seleccionadas se consideró una fracción de corrección de entre 4 y 32\,\% del metrado ejecutado. Se comprobó que el saldo conservado fuera positivo o nulo.
+
+\temaInforme{Cuarta etapa. Consolidación y contraste}
+Se reunieron por código los importes de las partidas y se transfirieron a la matriz de desempeño. Los recuentos de la lista de cotejo se vincularon con los del mismo componente y se calcularon las doce proporciones. Se revisaron las coincidencias de identificador y la presencia de variación en cada columna antes de ordenar los valores. La base consolidada permitió calcular las asociaciones de los tres primeros objetivos y examinar la sensibilidad de cada coeficiente al retiro de una zona.
+
+\temaInforme{Quinta etapa. Integración del diagnóstico}
+Se identificó la diferencia entre el total exigible y la cantidad cumplida para cada indicador. Los faltantes se conservaron en su unidad original y se expresaron también como proporción de la obligación correspondiente. El diagnóstico relacionó estas brechas con la etapa de obra en que podía atenderse cada una. A partir de esa relación se preparó una matriz de responsabilidades y decisiones para el cuarto objetivo específico.
+
+\seccionInforme{Diseño de contrastación}
+\detalleInforme{Tipo, enfoque y alcance de la investigación}
+La investigación tuvo una finalidad aplicada. El problema de gestión consistió en determinar qué información requería la dirección de una obra de cierre para relacionar la preparación de los frentes y la verificación de la calidad con el avance, la aceptación inicial y el retrabajo. La Organización para la Cooperación y el Desarrollo Económicos (OCDE, 2018) caracteriza la investigación aplicada por su orientación hacia un objetivo práctico específico. En Azulmina, esa finalidad se concretó en la formulación de un modelo de control que ordenó las decisiones de inicio, liberación y seguimiento de deficiencias.
+
+La definición de la propuesta partió de las obligaciones que podían examinarse en cada etapa constructiva. Para decidir sobre la preparación de una partida interesaba conocer cuántos requisitos debían estar atendidos al inicio. Para decidir sobre su liberación se necesitaba distinguir los controles realizados en el momento previsto de los resultados favorables obtenidos en la primera evaluación. Esta diferencia orientó la selección de los indicadores y la forma en que se organizaron las responsabilidades dentro del modelo.
+
+El enfoque fue cuantitativo. Las dos variables se expresaron mediante recuentos de obligaciones, unidades de trabajo y cantidades físicas que admitían una comparación con sus respectivos totales. Para cada componente se conservaron tanto las cantidades originales como los cocientes derivados de ellas. El porcentaje proporcionó una escala común para comparar el cumplimiento de una misma obligación entre componentes de diferente extensión.
+
+El tratamiento cuantitativo también permitió distinguir el peso de una partida dentro de su componente de la participación de este último en el análisis estadístico. Al calcular el avance, cada cantidad intervino según su precio base y su magnitud. Al ordenar los porcentajes para la correlación, cada componente aportó una observación. De esta manera, el volumen de movimiento de tierras de un depósito influyó en el cálculo de su propio avance y se preservó el mismo criterio de comparación con los demás pasivos.
+
+La medición preservó dos referencias para interpretar una diferencia de igual magnitud porcentual. Una correspondió al número de obligaciones que sustentaba cada proporción y la otra al tipo de decisión involucrada. Así, la lectura de los resultados pudo distinguir un incumplimiento referido al inicio de la actividad de una diferencia que afectaba la aceptación del producto terminado.
+
+El alcance fue correlacional. El objetivo general se abordó mediante tres relaciones entre dimensiones y cada relación se examinó con cuatro pares de indicadores. La elección de una medida de asociación por rangos respondió al interés por conocer si los componentes con valores relativamente altos en una práctica también tendían a ocupar posiciones altas o bajas en la medida de desempeño correspondiente. Schober et al. (2018) explican que la correlación de Spearman expresa la dirección y fuerza de una relación monotónica a partir del orden de los valores.
+
+La revisión documental tuvo carácter retrospectivo. Se consultaron los documentos de programación y diseño correspondientes a una intervención ya definida y se delimitó el análisis a un año de referencia. En la matriz estadística, las mediciones de ambas variables correspondieron al mismo período y se consolidaron una vez por componente. Esta estructura transversal permitió comparar los perfiles anuales de las unidades seleccionadas, con las limitaciones que implica establecer la secuencia temporal de los acontecimientos a partir de un único corte (Setia, 2016).
+
+La información documental proporcionó la configuración física de la obra y la base de ponderación. Para estudiar el comportamiento de los indicadores se construyó un escenario de ejecución sobre esa configuración. La diferencia entre ambas fuentes de variación es relevante para interpretar el contraste, pues la magnitud de una partida provino del programa y las frecuencias de cumplimiento dependieron de las reglas utilizadas para representar la ejecución. Morris et al. (2019) destacan la importancia de precisar el mecanismo que origina los datos al interpretar los resultados de un ejercicio de esta naturaleza.
+
+En conjunto, el enfoque cuantitativo permitió describir y relacionar las dos variables en los componentes incluidos. El alcance correlacional delimitó el significado de los coeficientes y la finalidad aplicada orientó la lectura de las diferencias hacia los puntos de control de la obra. La formulación de la propuesta se sustentó en la correspondencia entre cada obligación, su indicador y la actuación que competía al responsable de atenderla.
+
+\detalleInforme{Diseño metodológico}
+El diseño de contrastación fue no experimental respecto de la obra. Se trabajó con un único conjunto de componentes de Azulmina y se mantuvieron las características físicas y los precios de las partidas del proyecto. Las decisiones de inicio y liberación se representaron mediante los criterios del sistema de calidad. La comparación se estableció entre las posiciones relativas de las unidades dentro del mismo período, sin asignación de tratamientos ni formación de un grupo de control.
+
+Para cada componente se definieron dos vectores de seis indicadores. La correspondencia entre ellos se estableció antes de calcular los coeficientes, de acuerdo con las tres hipótesis específicas. La figura~\ref{fig:pares-az} muestra la organización del diseño y los cruces considerados para cada conjunto de prácticas de calidad.
+
+\figuraInforme{fig:pares-az}{Correspondencia entre los indicadores de calidad y desempeño en las tres hipótesis específicas}
+
+En la figura, cada componente ocupa una fila común a las dos variables. La zona identifica la agrupación que se mantuvo durante el remuestreo. Las conexiones entre columnas indican qué medidas se compararon, con dos indicadores de calidad y dos de desempeño por hipótesis. La posición de cada componente en una columna se determinó con independencia del orden que ocupaba en la otra.
+
+\temaInforme{Correspondencia entre hipótesis e indicadores}
+Para la primera hipótesis se relacionaron la preparación de las partidas (\(P_1\)) y la atención oportuna de los acuerdos (\(P_2\)) con el avance ponderado (\(D_1\)) y los hitos cumplidos en plazo (\(D_2\)). Los cuatro cruces permitieron distinguir la relación con el volumen de trabajo de aquella que correspondía a la oportunidad de las entregas. El referente temporal común fue el período anual, con el programa como denominador del avance.
+
+Para la segunda hipótesis se cruzaron los ensayos oportunos (\(P_3\)) y las inspecciones previas a la liberación (\(P_4\)) con la conformidad inicial de lotes (\(D_3\)) y ensayos (\(D_4\)). Los conteos de pruebas y de lotes se mantuvieron separados porque la cantidad de determinaciones por unidad de aceptación podía variar entre componentes. Esta distinción conservó la interpretación técnica de los cuatro coeficientes.
+
+Para la tercera hipótesis se relacionaron los registros completos (\(P_5\)) y las acciones verificadas en plazo (\(P_6\)) con los lotes sin retrabajo (\(D_5\)) y la proporción ponderada de trabajo conservado (\(D_6\)). El contraste bilateral admitió asociaciones en ambas direcciones. En particular, una mayor frecuencia de correcciones podía coincidir con una mayor actividad documental, circunstancia que requería considerar el signo del coeficiente al interpretar la relación.
+
+\temaInforme{Condiciones de validez e interpretación}
+La consolidación anual limitó la posibilidad de establecer si el registro completo de una deficiencia precedió a la corrección del trabajo o se completó a raíz de ella. Para resolver esa cuestión serían necesarias las fechas individuales de apertura, actuación y cierre. La distinción entre simultaneidad de las medidas y secuencia de los acontecimientos delimitó la interpretación de las asociaciones (Setia, 2016).
+
+Los componentes de una misma zona podían compartir condiciones de ejecución. Se empleó la zona del cronograma como aproximación al frente común y se mantuvieron juntos sus componentes durante el remuestreo. La independencia entre zonas constituyó un supuesto del análisis. La diferencia entre sus tamaños y el número reducido de bloques exigieron examinar la influencia de cada uno sobre los coeficientes obtenidos (Field \& Welsh, 2007).
+
+Otra condición de interpretación fue el uso de denominadores compartidos. Los ensayos requeridos coincidieron en número con las determinaciones iniciales válidas y cada lote contó con seguimiento. Esta coincidencia conservó la cobertura del caso al comparar los indicadores. En una aplicación con registros incompletos, la pérdida de cobertura exigiría revisar por separado los universos de cada proporción.
+
+La selección por código, la heterogeneidad de las intervenciones y las reglas de construcción de las cantidades anuales delimitaron el alcance externo del estudio. Los contrastes describieron el comportamiento de los indicadores bajo las condiciones especificadas para los 50 componentes. La interpretación de una asociación como efecto de la gestión sobre la obra exigiría evidencia adicional sobre la secuencia de las acciones, las características de los frentes y las demás condiciones que pudieron intervenir en el desempeño.
+
+\seccionInforme{Procesamiento y análisis de datos}
+\detalleInforme{Preparación y descripción de los indicadores}
+Se importaron los valores de las hojas de cálculo y se verificó la unicidad de la combinación de código e ítem en las partidas. En la matriz anual se exigió una fila por componente y se comprobó la coincidencia de los identificadores de controles y desempeño. Los denominadores fueron positivos y los numeradores se encontraron dentro de los límites definidos. Se conservaron los valores extremos compatibles con las cantidades de origen y se trabajó con los cocientes sin redondear.
+
+Para cada indicador se calcularon la media, la desviación estándar muestral con divisor \(n-1\), el mínimo, el máximo y los cuartiles por interpolación lineal, donde \(n\) representa el número de componentes. La mediana y el rango intercuartílico, calculado por diferencia entre el tercer y el primer cuartil, permitieron describir la concentración de los porcentajes cerca del límite superior. Se contabilizaron también los componentes que alcanzaron el 100\,\%.
+
+\detalleInforme{Asociación por rangos y remuestreo por zonas}
+Para examinar la tendencia de cada par se ordenaron los componentes por el indicador de calidad y se compararon las medianas del indicador de desempeño en cuatro grupos consecutivos de tamaños similares. La correlación de Spearman se eligió por el interés en la asociación monotónica. Su interpretación admite empates y prescinde de la normalidad marginal y de una relación lineal entre los porcentajes originales (Schober et al., 2018).
+
+Se calculó la correlación de Pearson entre los rangos de ambos indicadores, asignando a los valores iguales el promedio de las posiciones que ocupaban. Se comprobó la coincidencia de los doce coeficientes obtenidos con los que proporcionó la función \texttt{spearmanr} de SciPy (s. f.). El coeficiente \(\rho_s\) varía entre \(-1\) y \(1\). El signo indica la dirección y el valor absoluto expresa la magnitud de la asociación monotónica.
+
+El remuestreo por conglomerados conservó juntos los componentes de una misma zona (Field \& Welsh, 2007). Se ordenaron las once zonas por su número y se extrajeron once bloques con reemplazo e igual probabilidad en cada una de las 9999 réplicas. Se reinició el generador PCG64 (NumPy Developers, s. f.) con semilla 2025 en NumPy 2.3.5 y se utilizó la misma selección para los doce pares. Cada aparición de una zona incorporó todos sus componentes y se recalcularon los rangos en cada réplica.
+
+Los percentiles 2,5 y 97,5 de cada distribución proporcionaron los límites del intervalo individual del 95\,\% (Davison \& Hinkley, 1997). Como diagnóstico de influencia se recalcularon los coeficientes retirando una zona por turno. La figura~\ref{fig:contraste-az} muestra la secuencia del contraste.
+
+\figuraInforme{fig:contraste-az}{Remuestreo por zonas y decisión estadística para los doce pares de indicadores}
+
+La figura separa la estimación de la incertidumbre individual del ajuste aplicado al conjunto de pruebas. El análisis de influencia conservó su función descriptiva y quedó fuera de la familia de contrastes.
+
+\detalleInforme{Regla de decisión}
+Para cada par se contrastó \(H_0: \rho_s=0\) frente a \(H_a: \rho_s\ne0\). Se contó como extremo cada coeficiente remuestreado \(r^*\) que satisfizo \(\vert r^*-r\vert\geq\vert r\vert\), donde \(r\) es el coeficiente observado. Con \(K\) casos extremos entre \(B\) réplicas válidas, se calculó la probabilidad bilateral aproximada \(p=(K+1)/(B+1)\).
+
+Se aplicó Holm a las doce probabilidades ordenadas de menor a mayor (R Core Team, s. f.). En la posición \(i\) se multiplicó cada valor por \(13-i\) y se tomó el máximo acumulado hasta esa posición, limitado a uno. Se rechazó la hipótesis nula del par cuando el valor ajustado fue menor o igual a 0,05.
+
+La nulidad específica estableció que las cuatro correlaciones de la dimensión eran cero y la general extendió esa condición a los doce pares. Bastó un rechazo ajustado dentro del conjunto correspondiente para rechazar su nulidad conjunta. La interpretación conservó el signo, la magnitud y la incertidumbre de cada asociación. La probabilidad ajustada prevaleció en la decisión incluso cuando el intervalo individual excluyó el cero. Con once zonas de uno a quince componentes, la inferencia se consideró aproximada.
+
+\seccionInforme{Consideraciones éticas}
+El manejo de la información siguió los principios de fiabilidad, honradez y responsabilidad en la documentación y comunicación de los procedimientos de investigación (ALLEA, 2023). Se distinguieron los atributos de identificación y programación del proyecto de los parámetros utilizados para construir el escenario anual. Esta separación permitió precisar qué aspectos de la obra podían contrastarse con la documentación de origen y cuáles dependían de las condiciones del análisis.
+
+La matriz estadística se organizó mediante códigos de componentes e identificadores de zona. Se prescindió de nombres, firmas y datos de contacto del personal de obra porque la unidad estudiada fue el componente físico. Los cargos consignados en la propuesta expresaron funciones de gestión y las brechas se interpretaron en relación con obligaciones técnicas, sin atribuir incumplimientos individuales a trabajadores o responsables del proyecto.
+
+Para conservar la trazabilidad de los cálculos se mantuvieron las unidades originales, las cantidades empleadas en cada cociente, las reglas de redondeo y la configuración del remuestreo. Se incluyeron en el análisis todos los pares establecidos para las tres hipótesis específicas, con independencia del signo o de la significación obtenida.
+
+La interpretación se circunscribió al ejercicio académico y a las condiciones de selección de los componentes. Los coeficientes describieron las relaciones del escenario estudiado. La evaluación contractual de la ejecución y la certificación de conformidad de las obras corresponden a procedimientos de supervisión sustentados en los registros originales de cada intervención.
+
+\seccionInforme{Modelo de control propuesto}
+La formulación del modelo partió de las diferencias entre las obligaciones exigibles y las atendidas. Para cada brecha se identificó la decisión que podía adoptar el responsable en el momento de la verificación. Se distinguieron las actividades de preparación, coordinación, ensayo, inspección, trazabilidad, corrección y cierre siguiendo la lógica de control por fases descrita por USACE y NAVFAC (2020).
+
+La matriz de la propuesta vinculó cada actividad con su responsable, la oportunidad de intervención, el criterio de decisión y la evidencia de atención. Una observación técnica condujo a la revisión del lote y a la comprobación de la corrección antes de continuar. El cierre mensual reunió los metrados y las liberaciones para examinar las diferencias entre lo ejecutado y lo aceptado. La definición de este flujo y de sus puntos de retorno constituyó el producto del cuarto objetivo específico.
+
 \bibliografiaInforme
 \referencia{Activos Mineros S.A.C. (2023, diciembre). \textit{Informe de rendición de cuentas de titulares por periodo anual}. \url{https://www.amsac.pe/wp-content/uploads/2024/06/Informe-de-Rendicion-de-Cuentas-de-Titulares_AMSAC-2023_anexosRYORRRRRR.pdf}}
 \referenciaAzulmina
 \referencia{Alegre Collas, J. J. (2024). \textit{Propuesta de gestión de calidad para incrementar la productividad de una empresa constructora Pacasmayo 2024} [Tesis de maestría, Universidad Católica de Trujillo Benedicto XVI]. Repositorio Institucional UCT. \url{https://repositorio.uct.edu.pe/items/9fbab4c8-73e6-4893-ac60-f81220002eb5}}
+\referencia{ALLEA. (2023). \textit{El Código Europeo de Conducta para la Integridad en la Investigación} (ed. rev.). \url{https://doi.org/10.26356/ECOC-Spanish}}
 \referencia{Arze Zapata, P. I. (2024). \textit{Gestión de la calidad y la mejora de la gestión de proyectos en el sector construcción, 2021} [Tesis de maestría, Universidad Nacional Federico Villarreal]. Repositorio Institucional UNFV. \url{https://repositorio.unfv.edu.pe/items/a6b9c2b2-bccf-4965-a857-e5d64ac56dba}}
 \referencia{Burati, J. L., Weed, R. M., Hughes, C. S., \& Hill, H. S. (2003). \textit{Optimal procedures for quality assurance specifications} (Informe n.º FHWA-RD-02-095). Federal Highway Administration. \url{https://rosap.ntl.bts.gov/view/dot/755}}
+\referencia{Davison, A. C., \& Hinkley, D. V. (1997). \textit{Bootstrap methods and their application}. Cambridge University Press. \url{https://doi.org/10.1017/CBO9780511802843}}
+\referencia{Field, C. A., \& Welsh, A. H. (2007). Bootstrapping clustered data. \textit{Journal of the Royal Statistical Society: Series B (Statistical Methodology), 69}(3), 369–390. \url{https://doi.org/10.1111/j.1467-9868.2007.00593.x}}
 \referencia{García Paiva, H. R., \& Quiroz Moreno, R. B. (2024). \textit{Implementación de metodología Project Management Body Of Knowledge en control de calidad de obras civiles en una empresa Trujillo 2024} [Tesis de maestría, Universidad Católica de Trujillo Benedicto XVI]. Repositorio Institucional UCT. \url{https://repositorio.uct.edu.pe/items/165a94f2-b671-44db-8aab-298258f17ae0}}
 \referencia{Gumusburun Ayalp, G., \& Arslan, F. (2025). Modeling critical rework factors in the construction industry: Insights and solutions. \textit{Buildings, 15}(4), Artículo 606. \url{https://doi.org/10.3390/buildings15040606}}
 \referencia{Manero, A., Kragt, M., Standish, R., Miller, B., Jasper, D., Boggs, G., \& Young, R. (2020). A framework for developing completion criteria for mine closure and rehabilitation. \textit{Journal of Environmental Management, 273}, Artículo 111078. \url{https://doi.org/10.1016/j.jenvman.2020.111078}}
 \referencia{Ministerio de Energía y Minas. (2025, 17 de octubre). \textit{Resolución Ministerial n.º 338-2025-MINEM/DM}. \url{https://www.gob.pe/institucion/minem/normas-legales/7307048-338-2025-minem-dm}}
 \referencia{Ministerio de Energía y Minas. (2026, 30 de abril). \textit{Informe de evaluación institucional PEI-POI, año 2025}. \url{https://www.gob.pe/institucion/minem/informes-publicaciones/8078231-informe-de-evaluacion-institucional-pei-poi-ano-2025}}
 \referencia{Mohamed, G. S. (2023). \textit{Quality management practices and the performance of road infrastructure projects in Wajir County, Kenya} [Trabajo de investigación de maestría, Kenyatta University]. Kenyatta University Institutional Repository. \url{https://ir-library.ku.ac.ke/items/44883c2b-ecee-4c02-a326-0702bec74c87/full}}
+\referencia{Morris, T. P., White, I. R., \& Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. \textit{Statistics in Medicine, 38}(11), 2074–2102. \url{https://doi.org/10.1002/sim.8086}}
 \referencia{Mostofi, F., Toğan, V., Ayözen, Y. E., \& Tokdemir, O. B. (2022). Predicting the impact of construction rework cost using an ensemble classifier. \textit{Sustainability, 14}(22), Artículo 14800. \url{https://doi.org/10.3390/su142214800}}
 \referencia{Ndavi, C. M. (2019). \textit{Project planning practices and performance of construction projects in Nairobi City County, Kenya} [Trabajo de investigación de maestría, Kenyatta University]. Kenyatta University Institutional Repository. \url{https://ir-library.ku.ac.ke/items/9a39293b-9d44-4aa0-9e6b-3b55ee0c3c6d}}
+\referencia{NumPy Developers. (s. f.). \textit{Random sampling} [Documentación de NumPy 2.3]. Recuperado el 15 de diciembre de 2026, de \url{https://numpy.org/doc/2.3/reference/random/index.html}}
+\referencia{Organización para la Cooperación y el Desarrollo Económicos. (2018). \textit{Manual de Frascati 2015: Guía para la recopilación y presentación de información sobre la investigación y el desarrollo experimental}. OECD Publishing y Fundación Española para la Ciencia y la Tecnología. \url{https://doi.org/10.1787/9789264310681-es}}
+\referencia{Otzen, T., \& Manterola, C. (2017). Técnicas de muestreo sobre una población a estudio. \textit{International Journal of Morphology, 35}(1), 227–232. \url{https://doi.org/10.4067/S0717-95022017000100037}}
 \referencia{R Core Team. (s. f.). \textit{Adjust p-values for multiple comparisons} [Documentación de R]. Recuperado el 15 de diciembre de 2026, de \url{https://stat.ethz.ch/R-manual/R-devel/library/stats/help/p.adjust.html}}
 \referencia{Rivas Ungaro, M. (2023). \textit{La gestión ambiental y desarrollo sostenible en el cierre del pasivo ambiental de minera Colquirrumi, Cajamarca} [Tesis de maestría, Universidad Nacional Federico Villarreal]. Repositorio Institucional UNFV. \url{https://repositorio.unfv.edu.pe/items/9c85d9bb-17ee-452a-b199-8dbd2ab4516b}}
 \referencia{San Román San Martín, C. W. (2024). \textit{Gestión de calidad de la empresa Inconstructora en el proceso de construcción de la obra Recrea Los Nogales} [Tesis de maestría, Universidad Nacional Federico Villarreal]. Repositorio Institucional UNFV. \url{https://repositorio.unfv.edu.pe/items/5fcd119c-138a-4597-b396-24e821515bb0}}
+\referencia{Schober, P., Boer, C., \& Schwarte, L. A. (2018). Correlation coefficients: Appropriate use and interpretation. \textit{Anesthesia \& Analgesia, 126}(5), 1763–1768. \url{https://doi.org/10.1213/ANE.0000000000002864}}
 \referencia{SciPy. (s. f.). \textit{scipy.stats.spearmanr} [Documentación de SciPy]. Recuperado el 15 de diciembre de 2026, de \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html}}
+\referencia{Setia, M. S. (2016). Methodology series module 3: Cross-sectional studies. \textit{Indian Journal of Dermatology, 61}(3), 261–264. \url{https://doi.org/10.4103/0019-5154.182410}}
 \referencia{U.S. Army Corps of Engineers \& Naval Facilities Engineering Command. (2020). \textit{Construction quality management for contractors: Student study guide} (ed. rev.). \enlaceCQM}
 \referencia{U.S. Government Accountability Office. (2015). \textit{GAO schedule assessment guide: Best practices for project schedules} (GAO-16-89G). \url{https://www.gao.gov/products/gao-16-89g}}
 \end{document}
