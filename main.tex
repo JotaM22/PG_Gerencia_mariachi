@@ -922,15 +922,7 @@ La secuencia de la bocamina 113 permite situar la primera hipótesis en un frent
 
 \laminaInforme{fig:az9}{Secuencia de habilitación interior de la bocamina 113}{3}{azulmina-2.pdf}{Extracto de CESEL, Cronograma detallado 4.13.1, p. 1. Cabecera y tareas 64 a 71, sector ampliado.}
 
-El programa de la bocamina reunió actividades de limpieza, acondicionamiento del acceso y ventilación. En el corte anual, el importe ejecutado a precios base alcanzó S/ 28~624,60 de los S/ 31~964,88 programados, equivalentes a un avance de 89,55\,\%. De los 16 hitos previstos se atendieron 13 en plazo. Este último resultado situó la oportunidad de las entregas en 81,25\,\%. La tabla~\ref{tab:az6} presenta las asociaciones correspondientes a los 50 componentes.
-
-\cuadroInforme{tab:az6}{Pruebas bilaterales de Spearman para H1. planificación y cumplimiento físico}{lrrrrrrY}{%
-Par & n & \(r_s\) & LI & LS & \(p\) & \(p\) Holm & Decisión\\\midrule
-P1 \(\times\) D1 & 50 & 0,5767 & 0,3077 & 0,7604 & 0,0006 & 0,0060 & Rechazar \(H_0\) \\
-P1 \(\times\) D2 & 50 & 0,5638 & 0,4332 & 0,7450 & 0,0001 & 0,0012 & Rechazar \(H_0\) \\
-P2 \(\times\) D1 & 50 & 0,3900 & 0,1818 & 0,6888 & 0,0013 & 0,0117 & Rechazar \(H_0\) \\
-P2 \(\times\) D2 & 50 & 0,1990 & -0,2165 & 0,4751 & 0,2493 & 0,7479 & No rechazar \(H_0\) \\
-}{LI y LS son los límites del intervalo individual del 95 \%. La decisión sobre la nulidad de cada par se tomó con la probabilidad bilateral ajustada por Holm.}
+El programa de la bocamina reunió actividades de limpieza, acondicionamiento del acceso y ventilación. En el corte anual, el importe ejecutado a precios base alcanzó S/ 28~624,60 de los S/ 31~964,88 programados, equivalentes a un avance de 89,55\,\%. De los 16 hitos previstos se atendieron 13 en plazo. Este último resultado situó la oportunidad de las entregas en 81,25\,\%.
 
 En el cruce de requisitos previos con hitos oportunos, \(5846{,}50/\sqrt{10406\times10335}=0{,}5638\). El intervalo individual del 95\,\% se extendió de 0,4332 a 0,7450 y el ajuste de Holm situó la probabilidad en 0,0012.
 
@@ -939,6 +931,28 @@ La preparación de las partidas presentó asociaciones positivas con el avance p
 El cumplimiento de acuerdos se relacionó con el avance ponderado, con un coeficiente de 0,3900 y una probabilidad ajustada de 0,0117. Frente a los hitos, el coeficiente descendió a 0,1990 y el intervalo individual incluyó valores de ambos signos. La evidencia para este último par resultó insuficiente para rechazar su nulidad.
 
 Tres de los cuatro pares cumplieron el criterio de decisión, por lo que se rechazó la nulidad conjunta de la primera hipótesis específica. La preparación del frente fue la práctica que mantuvo una asociación significativa con las dos medidas de cumplimiento físico.
+
+La tabla~\ref{tab:az6} reúne las cuatro pruebas bilaterales de la hipótesis específica 1 y la decisión correspondiente a cada par.
+
+\cuadroInforme{tab:az6}{Correlaciones de Spearman para H1. Planificación y cumplimiento físico}{J{.19\linewidth}YJ{.22\linewidth}J{.22\linewidth}}{%
+\rowcolor[HTML]{DFEBF1}\textbf{Rho de Spearman} & \textbf{Estadístico} & \textbf{D1. Avance físico} & \textbf{D2. Hitos en plazo} \\
+\midrule
+\rowcolor[HTML]{EEF4F6}\textbf{P1. Requisitos previos} & Coeficiente de correlación & 0,5767\textsuperscript{**} & 0,5638\textsuperscript{**} \\
+ & Sig. (bilateral) & 0,0006 & 0,0001 \\
+ & N & 50 & 50 \\
+ & IC 95 \% inferior & 0,3077 & 0,4332 \\
+ & IC 95 \% superior & 0,7604 & 0,7450 \\
+ & Sig. ajustada (Holm) & 0,0060 & 0,0012 \\
+ & Decisión por par & Rechazar \(H_0\) & Rechazar \(H_0\) \\
+\midrule
+\rowcolor[HTML]{EEF4F6}\textbf{P2. Acuerdos en plazo} & Coeficiente de correlación & 0,3900\textsuperscript{**} & 0,1990 \\
+ & Sig. (bilateral) & 0,0013 & 0,2493 \\
+ & N & 50 & 50 \\
+ & IC 95 \% inferior & 0,1818 & \(-\)0,2165 \\
+ & IC 95 \% superior & 0,6888 & 0,4751 \\
+ & Sig. ajustada (Holm) & 0,0117 & 0,7479 \\
+ & Decisión por par & Rechazar \(H_0\) & No rechazar \(H_0\) \\
+}{Sig. (bilateral) corresponde al remuestreo centrado de 9999 réplicas por zona. IC individual por percentiles. Los símbolos * y ** indican \(p<0{,}05\) y \(p<0{,}01\), respectivamente, antes del ajuste. La decisión se basa en \(p\) de Holm \(\leq 0{,}05\) para doce pruebas.}
 
 \detalleInforme{Relación del control y la verificación técnica con la conformidad técnico constructiva}
 La hipótesis nula \(H_{0,2}\) estableció que las cuatro correlaciones entre P3 y P4 por un lado y D3 y D4 por el otro eran iguales a cero. La alternativa \(H_{a,2}\) planteó que al menos una de ellas difería de cero. Con esta regla se examinó la relación de el control y la verificación técnica con la conformidad técnico constructiva.
@@ -953,21 +967,35 @@ La figura~\ref{fig:az11} corresponde a una intervención diferente. En ella se p
 
 \laminaInforme{fig:az11}{Criterios de aceptación del relleno de la bocamina 13830}{1}{azulmina-2.pdf}{Extracto de CESEL, Especificaciones técnicas de minas, ítem 02.01.02.01.03, pp. 75 y 76, apartados A y D.}
 
-La especificación distingue el control del procedimiento de colocación del examen de las propiedades del material. En la bocamina 13830 se registraron 16 inspecciones previas sobre 16 exigibles y se aceptaron inicialmente los 16 lotes. Entre los 29 ensayos iniciales, 28 resultaron conformes. La tabla~\ref{tab:az7} resume los cuatro cruces que permitieron evaluar esta dimensión.
-
-\cuadroInforme{tab:az7}{Pruebas bilaterales de Spearman para H2. verificación y conformidad técnica}{lrrrrrrY}{%
-Par & n & \(r_s\) & LI & LS & \(p\) & \(p\) Holm & Decisión\\\midrule
-P3 \(\times\) D3 & 50 & 0,4735 & 0,1647 & 0,7845 & 0,0029 & 0,0232 & Rechazar \(H_0\) \\
-P3 \(\times\) D4 & 50 & 0,4420 & 0,1754 & 0,6191 & 0,0032 & 0,0232 & Rechazar \(H_0\) \\
-P4 \(\times\) D3 & 50 & 0,5710 & 0,4280 & 0,7714 & 0,0001 & 0,0012 & Rechazar \(H_0\) \\
-P4 \(\times\) D4 & 50 & 0,5373 & 0,0805 & 0,7932 & 0,0145 & 0,0725 & No rechazar \(H_0\) \\
-}{LI y LS son los límites del intervalo individual del 95 \%. La decisión sobre la nulidad de cada par se tomó con la probabilidad bilateral ajustada por Holm.}
+La especificación distingue el control del procedimiento de colocación del examen de las propiedades del material. En la bocamina 13830 se registraron 16 inspecciones previas sobre 16 exigibles y se aceptaron inicialmente los 16 lotes. Entre los 29 ensayos iniciales, 28 resultaron conformes.
 
 Para la inspección previa y la aceptación de lotes se obtuvo \(5884{,}25/\sqrt{10225\times10385}=0{,}5710\). Los percentiles de las réplicas situaron los límites del intervalo individual del 95\,\% en 0,4280 y 0,7714.
 
 La relación de mayor magnitud se presentó entre las inspecciones previas a la liberación y la conformidad inicial de los lotes, con \(\rho_s=0{,}5710\) y \(p\) ajustada de 0,0012. Al retirar una zona por turno, el coeficiente se mantuvo entre 0,517 y 0,664. La oportunidad de los ensayos también se relacionó positivamente con la aceptación de lotes y con la conformidad de ensayos, con probabilidades ajustadas de 0,0232 en ambos casos.
 
 El cruce de inspecciones previas con ensayos iniciales conformes presentó un coeficiente de 0,5373. Aunque el intervalo individual del 95\,\% excluyó el cero, la probabilidad bilateral de 0,0145 pasó a 0,0725 después del ajuste. Con el criterio familiar, la evidencia fue insuficiente para rechazar la nulidad de este par. Con tres asociaciones positivas significativas, se rechazó la nulidad conjunta de la segunda hipótesis específica.
+
+La tabla~\ref{tab:az7} reúne las cuatro pruebas bilaterales de la hipótesis específica 2 y la decisión correspondiente a cada par.
+
+\cuadroInforme{tab:az7}{Correlaciones de Spearman para H2. Verificación técnica y conformidad inicial}{J{.19\linewidth}YJ{.22\linewidth}J{.22\linewidth}}{%
+\rowcolor[HTML]{DFEBF1}\textbf{Rho de Spearman} & \textbf{Estadístico} & \textbf{D3. Lotes conformes} & \textbf{D4. Ensayos conformes} \\
+\midrule
+\rowcolor[HTML]{EEF4F6}\textbf{P3. Ensayos oportunos} & Coeficiente de correlación & 0,4735\textsuperscript{**} & 0,4420\textsuperscript{**} \\
+ & Sig. (bilateral) & 0,0029 & 0,0032 \\
+ & N & 50 & 50 \\
+ & IC 95 \% inferior & 0,1647 & 0,1754 \\
+ & IC 95 \% superior & 0,7845 & 0,6191 \\
+ & Sig. ajustada (Holm) & 0,0232 & 0,0232 \\
+ & Decisión por par & Rechazar \(H_0\) & Rechazar \(H_0\) \\
+\midrule
+\rowcolor[HTML]{EEF4F6}\textbf{P4. Inspecciones previas} & Coeficiente de correlación & 0,5710\textsuperscript{**} & 0,5373\textsuperscript{*} \\
+ & Sig. (bilateral) & 0,0001 & 0,0145 \\
+ & N & 50 & 50 \\
+ & IC 95 \% inferior & 0,4280 & 0,0805 \\
+ & IC 95 \% superior & 0,7714 & 0,7932 \\
+ & Sig. ajustada (Holm) & 0,0012 & 0,0725 \\
+ & Decisión por par & Rechazar \(H_0\) & No rechazar \(H_0\) \\
+}{Sig. (bilateral) corresponde al remuestreo centrado de 9999 réplicas por zona. IC individual por percentiles. Los símbolos * y ** indican \(p<0{,}05\) y \(p<0{,}01\), respectivamente, antes del ajuste. La decisión se basa en \(p\) de Holm \(\leq 0{,}05\) para doce pruebas.}
 
 \detalleInforme{Relación de la gestión de deficiencias y la trazabilidad con la ejecución sin retrabajo}
 La hipótesis nula \(H_{0,3}\) estableció que las cuatro correlaciones entre P5 y P6 por un lado y D5 y D6 por el otro eran iguales a cero. La alternativa \(H_{a,3}\) planteó que al menos una de ellas difería de cero. Con esta regla se examinó la relación de la gestión de deficiencias y trazabilidad con la ejecución sin retrabajo.
@@ -976,15 +1004,7 @@ La tercera hipótesis relacionó la integridad del registro y la oportunidad de 
 
 \laminaInforme{fig:az12}{Tratamiento de las deficiencias del trabajo}{2}{azulmina-4.pdf}{Extracto de CESEL, Manual de CQA, apartado 12, p. 38.}
 
-El registro de una desviación y la intervención material sobre el lote representan momentos diferentes. En la muestra, 191 lotes quedaron fuera de la conformidad inicial y 104 presentaron retrabajo. La diferencia entre ambos recuentos impide utilizar el número de rechazos iniciales como sustituto directo de la frecuencia de correcciones físicas. La tabla~\ref{tab:az8} presenta las asociaciones obtenidas.
-
-\cuadroInforme{tab:az8}{Pruebas bilaterales de Spearman para H3. trazabilidad y ejecución sin retrabajo}{lrrrrrrY}{%
-Par & n & \(r_s\) & LI & LS & \(p\) & \(p\) Holm & Decisión\\\midrule
-P5 \(\times\) D5 & 50 & -0,3891 & -0,5549 & -0,1116 & 0,0059 & 0,0354 & Rechazar \(H_0\) \\
-P5 \(\times\) D6 & 50 & -0,2758 & -0,4895 & -0,0868 & 0,0162 & 0,0725 & No rechazar \(H_0\) \\
-P6 \(\times\) D5 & 50 & -0,0930 & -0,2700 & 0,1780 & 0,3557 & 0,7479 & No rechazar \(H_0\) \\
-P6 \(\times\) D6 & 50 & -0,0236 & -0,2433 & 0,1543 & 0,7704 & 0,7704 & No rechazar \(H_0\) \\
-}{LI y LS son los límites del intervalo individual del 95 \%. La decisión sobre la nulidad de cada par se tomó con la probabilidad bilateral ajustada por Holm.}
+El registro de una desviación y la intervención material sobre el lote representan momentos diferentes. En la muestra, 191 lotes quedaron fuera de la conformidad inicial y 104 presentaron retrabajo. La diferencia entre ambos recuentos impide utilizar el número de rechazos iniciales como sustituto directo de la frecuencia de correcciones físicas.
 
 En el cruce de registros completos con lotes sin retrabajo, la suma de productos centrados fue negativa. La operación \(-4003{,}50/\sqrt{10399{,}50\times10182{,}50}\) dio \(-0{,}3891\), con un intervalo individual del 95\,\% de \(-0{,}5549\) a \(-0{,}1116\).
 
@@ -998,21 +1018,35 @@ Para determinar si las correcciones originaron una mayor actividad de registro h
 
 Al ponderar el trabajo conservado por precios base, la asociación con la integridad documental alcanzó \(-0{,}2758\), con una probabilidad ajustada de 0,0725. Los dos cruces de acciones verificadas en plazo tampoco alcanzaron significación. Se rechazó la nulidad conjunta de la tercera hipótesis por el resultado de P5 con D5. El alcance del hallazgo se circunscribió a la frecuencia de lotes sin retrabajo.
 
+La tabla~\ref{tab:az8} reúne las cuatro pruebas bilaterales de la hipótesis específica 3 y la decisión correspondiente a cada par.
+
+\cuadroInforme{tab:az8}{Correlaciones de Spearman para H3. Trazabilidad y ejecución sin retrabajo}{J{.19\linewidth}YJ{.22\linewidth}J{.22\linewidth}}{%
+\rowcolor[HTML]{DFEBF1}\textbf{Rho de Spearman} & \textbf{Estadístico} & \textbf{D5. Lotes sin retrabajo} & \textbf{D6. Metrado sin retrabajo} \\
+\midrule
+\rowcolor[HTML]{EEF4F6}\textbf{P5. Registros completos} & Coeficiente de correlación & \(-\)0,3891\textsuperscript{**} & \(-\)0,2758\textsuperscript{*} \\
+ & Sig. (bilateral) & 0,0059 & 0,0162 \\
+ & N & 50 & 50 \\
+ & IC 95 \% inferior & \(-\)0,5549 & \(-\)0,4895 \\
+ & IC 95 \% superior & \(-\)0,1116 & \(-\)0,0868 \\
+ & Sig. ajustada (Holm) & 0,0354 & 0,0725 \\
+ & Decisión por par & Rechazar \(H_0\) & No rechazar \(H_0\) \\
+\midrule
+\rowcolor[HTML]{EEF4F6}\textbf{P6. Acciones en plazo} & Coeficiente de correlación & \(-\)0,0930 & \(-\)0,0236 \\
+ & Sig. (bilateral) & 0,3557 & 0,7704 \\
+ & N & 50 & 50 \\
+ & IC 95 \% inferior & \(-\)0,2700 & \(-\)0,2433 \\
+ & IC 95 \% superior & 0,1780 & 0,1543 \\
+ & Sig. ajustada (Holm) & 0,7479 & 0,7704 \\
+ & Decisión por par & No rechazar \(H_0\) & No rechazar \(H_0\) \\
+}{Sig. (bilateral) corresponde al remuestreo centrado de 9999 réplicas por zona. IC individual por percentiles. Los símbolos * y ** indican \(p<0{,}05\) y \(p<0{,}01\), respectivamente, antes del ajuste. La decisión se basa en \(p\) de Holm \(\leq 0{,}05\) para doce pruebas.}
+
 \seccionInforme{Contrastación de la hipótesis general}
 La hipótesis nula general estableció que las doce correlaciones eran simultáneamente iguales a cero. La alternativa admitió que al menos una fuera distinta de cero. La primera comparación de Holm evaluó esa nulidad global mediante la menor probabilidad bilateral de la familia. Para los doce pares, el cálculo fue
 \[
  p_{\mathrm{global}}=\min\{1,12\,p_{(1)}\}
  =12\times0{,}0001=0{,}0012.
 \]
-El resultado fue inferior a 0,05. Esta probabilidad corresponde a la prueba conjunta de las doce correlaciones. La magnitud y la dirección se interpretaron para cada par, dado que la operacionalización conservó por separado los indicadores de las dos variables. La tabla~\ref{tab:az9} presenta el balance de los contrastes por dimensión, con la dirección de las asociaciones que conservaron significación después del ajuste de Holm.
-
-\cuadroInforme{tab:az9}{Contraste conjunto}{YrrrrY}{%
-Hipótesis & Pares & Positivos & Inversos & Sin significación & Decisión\\\midrule
-H1 & 4 & 3 & 0 & 1 & Rechazar \(H_0\) \\
-H2 & 4 & 3 & 0 & 1 & Rechazar \(H_0\) \\
-H3 & 4 & 0 & 1 & 3 & Rechazar \(H_0\) \\
-General & 12 & 6 & 1 & 5 & Rechazar \(H_0\) \\
-}{Las columnas de signo incluyen solo asociaciones significativas después del ajuste. La fila general reúne los mismos doce pares.}
+El resultado fue inferior a 0,05. Esta probabilidad corresponde a la prueba conjunta de las doce correlaciones. La magnitud y la dirección se interpretaron para cada par, dado que la operacionalización conservó por separado los indicadores de las dos variables.
 
 Se rechazó la hipótesis nula general. Siete de los doce pares presentaron probabilidades ajustadas iguales o inferiores a 0,05. Las seis asociaciones positivas se distribuyeron entre la planificación y la verificación técnica. La única relación inversa significativa correspondió a la integridad de los registros y la frecuencia de lotes sin retrabajo. La figura~\ref{fig:az14} presenta la magnitud de los coeficientes y sus intervalos individuales.
 
@@ -1021,6 +1055,20 @@ Se rechazó la hipótesis nula general. Siete de los doce pares presentaron prob
 La posición de los puntos respecto del cero permite distinguir la dirección de las asociaciones. Los dos coeficientes positivos más altos correspondieron a la preparación de las partidas con el avance ponderado y a las inspecciones previas con la conformidad de los lotes. Sus estimaciones fueron próximas, con valores de 0,5767 y 0,5710, respectivamente. El contraste evaluó cada correlación frente a cero. La cercanía entre estas dos estimaciones tiene un alcance descriptivo.
 
 Dos pares ilustran la importancia de distinguir la estimación individual de la decisión conjunta. En P4 con D4 y en P5 con D6, los intervalos individuales excluyeron el cero y la probabilidad ajustada alcanzó 0,0725. Ambos quedaron entre las cinco asociaciones que carecieron de significación familiar. La conclusión general se sustentó en los siete pares restantes y conservó las diferencias de dirección entre dimensiones.
+
+La tabla~\ref{tab:az9} resume la prueba conjunta y distingue los pares que sustentaron el rechazo de cada hipótesis nula. La significación global se obtuvo en el primer paso de Holm.
+
+\cuadroInforme{tab:az9}{Resumen de los contrastes de Spearman y prueba de la hipótesis general}{Yrrrr}{%
+\rowcolor[HTML]{DFEBF1}\textbf{Estadístico} & \textbf{H1} & \textbf{H2} & \textbf{H3} & \textbf{General}\\\midrule
+N de componentes & 50 & 50 & 50 & 50 \\
+Correlaciones evaluadas & 4 & 4 & 4 & 12 \\
+Menor Sig. (bilateral) & 0,0001 & 0,0001 & 0,0059 & 0,0001 \\
+Menor Sig. ajustada (Holm) & 0,0012 & 0,0012 & 0,0354 & 0,0012 \\
+Positivas significativas & 3 & 3 & 0 & 6 \\
+Inversas significativas & 0 & 0 & 1 & 1 \\
+Sin significación ajustada & 1 & 1 & 3 & 5 \\
+\rowcolor[HTML]{EEF4F6}Rechazo de la nulidad conjunta & Sí & Sí & Sí & Sí \\
+}{La columna general integra los doce pares medidos en los mismos 50 componentes. Cada hipótesis específica se evaluó con el menor valor ajustado de sus cuatro pares dentro de la familia completa. La significación global de 0,0012 corresponde a la nulidad simultánea de las doce correlaciones.}
 
 \seccionInforme{Propuesta de modelo de control de calidad}
 \detalleInforme{Diagnóstico de las brechas de cumplimiento}
