@@ -94,10 +94,30 @@
  \toprule Variable & Definición operacional & Dimensión & Indicador & Instrumento \\\midrule}
  {\bottomrule\end{tabular}\par\paginaHorizontalCentro\end{landscape}}
 
-% Reserva semántica en el cuerpo y en el índice de figuras del informe.
-\newcommand{\figuraInforme}[2]{%
-  \par\nobreak\refstepcounter{figure}\label{#1}%
-  \addcontentsline{lof}{figure}{\protect\numberline{\thefigure}#2}%
-  \begingroup\centering\interlinepenalty=10000
-  [Figura~\thefigure: \emph{#2}]\par\endgroup\nobreak}
-
+% Elementos indivisibles con leyenda e índice, en orden de lectura.
+\newcommand{\panelInforme}[4]{%
+ \par\noindent\begin{minipage}{\linewidth}\estiloFicha
+ \refstepcounter{figure}\label{#1}%
+ \addcontentsline{lof}{figure}{\protect\numberline{\thefigure}#2}%
+ \textbf{Figura~\thefigure}\par\emph{#2}\par\smallskip
+ {\centering #3\par}\smallskip
+ {\small\RaggedRight\emph{Nota.} #4\par}\end{minipage}\par}
+\newcommand{\laminaInforme}[5]{%
+ \panelInforme{#1}{#2}{\includegraphics[page=#3,width=\linewidth,height=.72\textheight,keepaspectratio]{#4}}{#5}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{J}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\cuadroInforme}[5]{%
+ \par\noindent\begin{minipage}{\linewidth}\estiloFicha
+ \refstepcounter{table}\label{#1}%
+ \addcontentsline{lot}{table}{\protect\numberline{\thetable}#2}%
+ \tituloTabla{\thetable}{#2}%
+ \footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}%
+ \begin{tabularx}{\linewidth}{@{}#3@{}}\toprule
+ #4\bottomrule\end{tabularx}\par\smallskip
+ {\small\RaggedRight\emph{Nota.} #5\par}\end{minipage}\par}
+\newcommand{\fichaMetodo}[5]{%
+ \panelInforme{#1}{#2}{\small\setlength{\tabcolsep}{4pt}%
+ \renewcommand{\arraystretch}{1.35}%
+ \begin{tabularx}{\linewidth}{@{}J{.27\linewidth}Y@{}}\toprule
+ \rowcolor[HTML]{DDECEC}\textbf{#3}&\textbf{#4}\\\midrule
+ #5\bottomrule\end{tabularx}}{Elaboración propia.}}
