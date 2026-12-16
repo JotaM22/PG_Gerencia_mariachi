@@ -425,7 +425,13 @@ Las especificaciones y el manual de calidad sirvieron para identificar las oblig
 
 La información se organizó en un libro de cálculo con hojas vinculadas por código. El inventario y las partidas conservaron el detalle del proyecto, mientras que las hojas de controles y desempeño reunieron las cantidades anuales del escenario de análisis. Para el procesamiento se utilizaron Python, las bibliotecas NumPy y SciPy y la herramienta openpyxl para leer y contrastar las celdas del libro. En la figura~\ref{fig:material-az} se muestra la procedencia de la información y el nivel de detalle de cada conjunto.
 
-\figuraInforme{fig:material-az}{Fuentes del proyecto, instrumentos y niveles de registro del cierre de Azulmina}
+\fichaMetodo{fig:material-az}{Fuentes del proyecto, instrumentos y niveles de registro del cierre de Azulmina}{Fuente}{Información que aporta}{%
+Memoria e inventario & Código MINEM, identificación física y rubros asociados. \\
+Cronogramas & Ítem, unidad, metrado, precio y secuencia prevista. \\
+Especificaciones y manual & Criterio de aceptación y momento del control. \\
+Escenario anual & Cantidades por partida y recuentos por componente. \\
+Unidad de análisis & Un registro anual por código con zona y doce indicadores. \\
+}
 
 La lectura de la figura comienza con el inventario, del cual parte la identificación física del componente. Los ítems aportan los metrados y precios necesarios para la ponderación, en tanto que los recuentos de controles y decisiones de aceptación ingresan por separado. Ambas rutas confluyen en la fila anual del componente. Esta disposición permitió comprobar los importes desde las partidas y los porcentajes desde sus respectivos numeradores y denominadores.
 
@@ -458,7 +464,14 @@ La matriz de operacionalización de la tabla~\ref{tab:operacion} orientó la dis
 \detalleInforme{Instrumento 1. Ficha de extracción documental}
 La ficha se utilizó para relacionar las cantidades de trabajo con las obligaciones de control de los tres primeros objetivos específicos. La unidad de registro fue la partida individualizada por la combinación del código MINEM y el ítem del cronograma. El formato comprendió doce campos distribuidos en tres bloques. En la figura~\ref{fig:ficha-az} se muestra la disposición de los campos que permitieron seguir cada partida desde el programa hasta la determinación de la cantidad conservada sin retrabajo.
 
-\figuraInforme{fig:ficha-az}{Instrumento 1. Ficha de extracción documental de partidas, metrados y precios base}
+\fichaMetodo{fig:ficha-az}{Instrumento 1. Ficha de extracción documental de partidas, metrados y precios base}{Campo de la ficha}{Ejemplo de registro de una partida}{%
+Componente e ítem & 5 / 05.01.02.01.01 \\
+Descripción y unidad & Corte en material suelto (m\(^3\)). \\
+Base y precio & 55 294 m\(^3\) a S/ 9,14 por m\(^3\). \\
+Programa anual & 51 270,91 m\(^3\) equivalentes a S/ 468 616,12. \\
+Ejecución & 38 354,03 m\(^3\) equivalentes a S/ 350 555,83. \\
+Corrección y saldo & 0 m\(^3\) corregidos. Saldo de S/ 350 555,83 a precio base. \\
+}
 
 El primer bloque reunió seis campos de identificación y referencia, correspondientes al código, el ítem, la descripción, la unidad, el metrado base y el precio unitario. El segundo comprendió las cantidades programada, ejecutada y corregida del período. En el tercero se calcularon los importes a precios base del trabajo previsto, realizado y conservado sin corrección. Los códigos se trataron como identificadores nominales y las cantidades se registraron en escala de razón.
 
@@ -467,9 +480,20 @@ Se comprobó que la cantidad corregida estuviera comprendida entre cero y el met
 \detalleInforme{Instrumento 2. Lista de cotejo}
 La lista de cotejo midió la aplicación del sistema de control y aseguramiento de calidad. Se organizó en tres bloques, uno por dimensión, con dos criterios cuantificables en cada bloque. El código y el número de partidas precedieron a seis pares de campos que recogieron el recuento favorable y el universo exigible. En la figura~\ref{fig:cotejo-az} se presenta la organización de los catorce campos del instrumento.
 
-\figuraInforme{fig:cotejo-az}{Instrumento 2. Lista de cotejo de planificación, verificación técnica y gestión de deficiencias}
+\fichaMetodo{fig:cotejo-az}{Instrumento 2. Lista de cotejo de planificación, verificación técnica y gestión de deficiencias}{Componente 113}{36 partidas. Cumplimiento sobre total exigible}{%
+P1. Preparación & 113 de 144 requisitos previos. \\
+P2. Coordinación & 15 de 22 acuerdos dentro del plazo. \\
+P3. Ensayos & 75 de 83 controles oportunos. \\
+P4. Inspecciones & 42 de 42 inspecciones previas a la liberación. \\
+P5. Trazabilidad & 145 de 161 registros completos. \\
+P6. Corrección & 4 de 5 acciones verificadas en plazo. \\
+}
 
-El primer bloque atendió al objetivo de planificación y coordinación. Para cada partida se consideraron la vigencia de planos y especificaciones, la aprobación del procedimiento, la disponibilidad del frente autorizado y el plan de inspección y ensayos con responsables definidos. El cumplimiento de acuerdos se evaluó según el plazo correspondiente a cada compromiso. Los indicadores se expresaron en porcentaje mediante las siguientes relaciones.
+El primer bloque atendió al objetivo de planificación y coordinación. Para cada partida se consideraron la vigencia de planos y especificaciones, la aprobación del procedimiento, la disponibilidad del frente autorizado y el plan de inspección y ensayos con responsables definidos. El cumplimiento de acuerdos se evaluó según el plazo correspondiente a cada compromiso. Para las proporciones simples se aplicó la misma regla de cálculo a cada componente.
+\begin{equation}\label{eq:proporcion}
+ I_{ik}=100\,\frac{n_{ik}}{N_{ik}},\qquad N_{ik}>0.
+\end{equation}
+El porcentaje \(I_{ik}\) corresponde al componente \(i\) y al indicador \(k\). El numerador \(n_{ik}\) es el recuento favorable y \(N_{ik}\), el total de obligaciones o unidades evaluadas. En el primer bloque se obtuvieron las siguientes expresiones.
 
 \[
  P_1=100\,\frac{R_c}{4N_p},\qquad P_2=100\,\frac{A_p}{A_e}.
@@ -491,13 +515,20 @@ El tercer bloque atendió al objetivo de gestión de deficiencias y trazabilidad
 \detalleInforme{Instrumento 3. Matriz de desempeño}
 La matriz reunió el código del componente y doce campos numéricos ordenados en tres bloques. Cada bloque respondió a uno de los tres objetivos de asociación. En la figura~\ref{fig:desempeno-az} se muestra cómo se combinaron los importes de la ficha con los recuentos de hitos, lotes y ensayos.
 
-\figuraInforme{fig:desempeno-az}{Instrumento 3. Matriz de desempeño técnico operativo por componente}
+\fichaMetodo{fig:desempeno-az}{Instrumento 3. Matriz de desempeño técnico operativo por componente}{Componente 113}{Numerador y denominador del indicador}{%
+D1. Avance & S/ 28 624,60 de S/ 31 964,88 programados. \\
+D2. Oportunidad & 13 de 16 hitos en plazo. \\
+D3. Lotes & 41 de 42 lotes conformes en la primera evaluación. \\
+D4. Ensayos & 83 de 83 resultados iniciales conformes. \\
+D5. Lotes conservados & 42 de 42 lotes sin retrabajo. \\
+D6. Trabajo conservado & S/ 28 624,60 de S/ 28 624,60 ejecutados. \\
+}
 
 El primer bloque midió el cumplimiento físico programado mediante el avance ponderado y la oportunidad de los hitos.
-\[
+\begin{equation}\label{eq:avance}
  D_1=100\,\frac{\sum_j q_{ej}p_{bj}}{\sum_j q_{pj}p_{bj}},\qquad
  D_2=100\,\frac{H_p}{H_t}.
-\]
+\end{equation}
 Para cada partida \(j\), \(q_{ej}\) y \(q_{pj}\) representan los metrados ejecutado y programado en su unidad original, y \(p_{bj}\) es el precio base en soles por unidad. Cada suma reúne los importes redondeados por partida. \(H_p\) identifica los hitos cumplidos en plazo y \(H_t\), los previstos.
 
 El segundo bloque distinguió la conformidad inicial del lote de la obtenida en cada ensayo, de acuerdo con la diferencia entre unidad de aceptación y determinación individual desarrollada por Burati et al. (2003).
@@ -507,10 +538,10 @@ El segundo bloque distinguió la conformidad inicial del lote de la obtenida en 
 \(L_c\) y \(L_i\) representan los lotes conformes y evaluados en primera instancia. \(E_c\) y \(E_i\) corresponden a los ensayos iniciales conformes y válidos. El recuento se refirió a la primera decisión válida de cada lote y dejó los reensayos fuera de la medida inicial.
 
 El tercer bloque midió la ejecución libre de retrabajo por frecuencia de lotes y por cantidad ponderada.
-\[
+\begin{equation}\label{eq:conservado}
  D_5=100\,\frac{L_s}{L_t},\qquad
  D_6=100\,\frac{\sum_j (q_{ej}-q_{rj})p_{bj}}{\sum_j q_{ej}p_{bj}}.
-\]
+\end{equation}
 \(L_s\) representa los lotes sin retrabajo, \(L_t\) los lotes con seguimiento y \(q_{rj}\) el metrado corregido de la partida \(j\). Un valor mayor expresa una proporción superior de trabajo conservado.
 
 \detalleInforme{Consistencia de los instrumentos}
@@ -530,7 +561,13 @@ La comprobación de las unidades se realizó dentro de cada partida antes de con
 
 Una vez reunidos los recuentos, se comprobó que el total de controles exigibles correspondiera al universo utilizado en la lista de cotejo. La revisión de los primeros resultados se realizó sobre los recuentos de lotes y de ensayos por separado. Para la ejecución sin retrabajo se compararon las cantidades corregidas con las ejecutadas antes de efectuar la ponderación. En la figura~\ref{fig:fases-az} se presenta la secuencia que condujo desde la identificación de los componentes hasta la formulación de la propuesta.
 
-\figuraInforme{fig:fases-az}{Secuencia de integración, control de consistencia y análisis de los componentes}
+\fichaMetodo{fig:fases-az}{Secuencia de integración, control de consistencia y análisis de los componentes}{Etapa}{Producto sujeto a verificación}{%
+1. Inventario & Correspondencia de los códigos con los rubros. \\
+2. Partidas & Cantidades por unidad e importes a precios base. \\
+3. Recuentos & Obligaciones y resultados iniciales por componente. \\
+4. Consolidación & Doce indicadores por código y agrupación por zona. \\
+5. Diagnóstico & Brechas por obligación y decisiones de control. \\
+}
 
 La figura distingue el punto en que concluyó la revisión de partidas del momento en que se consolidaron los indicadores. Hasta el primero, las diferencias de unidad o de importe se resolvieron en el ítem de origen. A partir del segundo, las verificaciones se concentraron en la correspondencia entre los dos conjuntos de porcentajes del mismo código. La matriz resultante se utilizó para los tres objetivos de asociación y para identificar las obligaciones que requerían atención en el modelo de control.
 
@@ -579,7 +616,12 @@ El diseño de contrastación fue no experimental respecto de la obra. Se trabaj�
 
 Para cada componente se definieron dos vectores de seis indicadores. La correspondencia entre ellos se estableció antes de calcular los coeficientes, de acuerdo con las tres hipótesis específicas. La figura~\ref{fig:pares-az} muestra la organización del diseño y los cruces considerados para cada conjunto de prácticas de calidad.
 
-\figuraInforme{fig:pares-az}{Correspondencia entre los indicadores de calidad y desempeño en las tres hipótesis específicas}
+\fichaMetodo{fig:pares-az}{Correspondencia entre los indicadores de calidad y desempeño en las tres hipótesis específicas}{Hipótesis}{Cruces entre prácticas y resultados}{%
+Primera & P1 y P2 con D1 y D2. Preparación y cumplimiento físico. \\
+Segunda & P3 y P4 con D3 y D4. Verificación y conformidad. \\
+Tercera & P5 y P6 con D5 y D6. Trazabilidad y retrabajo. \\
+General & Nulidad conjunta de las doce correlaciones. \\
+}
 
 En la figura, cada componente ocupa una fila común a las dos variables. La zona identifica la agrupación que se mantuvo durante el remuestreo. Las conexiones entre columnas indican qué medidas se compararon, con dos indicadores de calidad y dos de desempeño por hipótesis. La posición de cada componente en una columna se determinó con independencia del orden que ocupaba en la otra.
 
@@ -608,20 +650,43 @@ Para cada indicador se calcularon la media, la desviación estándar muestral co
 \detalleInforme{Asociación por rangos y remuestreo por zonas}
 Para examinar la tendencia de cada par se ordenaron los componentes por el indicador de calidad y se compararon las medianas del indicador de desempeño en cuatro grupos consecutivos de tamaños similares. La correlación de Spearman se eligió por el interés en la asociación monotónica. Su interpretación admite empates y prescinde de la normalidad marginal y de una relación lineal entre los porcentajes originales (Schober et al., 2018).
 
-Se calculó la correlación de Pearson entre los rangos de ambos indicadores, asignando a los valores iguales el promedio de las posiciones que ocupaban. Se comprobó la coincidencia de los doce coeficientes obtenidos con los que proporcionó la función \texttt{spearmanr} de SciPy (s. f.). El coeficiente \(\rho_s\) varía entre \(-1\) y \(1\). El signo indica la dirección y el valor absoluto expresa la magnitud de la asociación monotónica.
+Se calculó la correlación de Pearson entre los rangos de ambos indicadores, asignando a los valores iguales el promedio de las posiciones que ocupaban. Para los rangos \(R_i\) y \(S_i\) del componente \(i\), con medias \(\bar R\) y \(\bar S\), la estimación muestral se obtuvo mediante
+\begin{equation}\label{eq:spearmanaz}
+ r=\frac{\sum_i(R_i-\bar R)(S_i-\bar S)}
+ {\sqrt{\sum_i(R_i-\bar R)^2\sum_i(S_i-\bar S)^2}}.
+\end{equation}
+Se comprobó la coincidencia de los doce coeficientes obtenidos con los que proporcionó la función \texttt{spearmanr} de SciPy (s. f.). El coeficiente \(\rho_s\) varía entre \(-1\) y \(1\). El signo indica la dirección y el valor absoluto expresa la magnitud de la asociación monotónica.
 
 El remuestreo por conglomerados conservó juntos los componentes de una misma zona (Field \& Welsh, 2007). Se ordenaron las once zonas por su número y se extrajeron once bloques con reemplazo e igual probabilidad en cada una de las 9999 réplicas. Se reinició el generador PCG64 (NumPy Developers, s. f.) con semilla 2025 en NumPy 2.3.5 y se utilizó la misma selección para los doce pares. Cada aparición de una zona incorporó todos sus componentes y se recalcularon los rangos en cada réplica.
 
-Los percentiles 2,5 y 97,5 de cada distribución proporcionaron los límites del intervalo individual del 95\,\% (Davison \& Hinkley, 1997). Como diagnóstico de influencia se recalcularon los coeficientes retirando una zona por turno. La figura~\ref{fig:contraste-az} muestra la secuencia del contraste.
+Los percentiles 2,5 y 97,5 de cada distribución proporcionaron los límites del intervalo individual del 95\,\% (Davison \& Hinkley, 1997). Si \(Q_u\) denota el cuantil de orden \(u\) de los coeficientes remuestreados \(r^*\), el intervalo se expresa como
+\begin{equation}\label{eq:icaz}
+ \mathrm{IC}_{95\,\%}=[Q_{0{,}025}(r^*),\,Q_{0{,}975}(r^*)].
+\end{equation}
+Como diagnóstico de influencia se recalcularon los coeficientes retirando una zona por turno. La figura~\ref{fig:contraste-az} muestra la secuencia del contraste.
 
-\figuraInforme{fig:contraste-az}{Remuestreo por zonas y decisión estadística para los doce pares de indicadores}
+\fichaMetodo{fig:contraste-az}{Remuestreo por zonas y decisión estadística para los doce pares de indicadores}{Secuencia}{Criterio estadístico}{%
+Rangos & Orden por indicador con rangos medios en los empates. \\
+Estimación & Doce coeficientes de Spearman en 50 componentes. \\
+Remuestreo & 9999 extracciones de once zonas con reemplazo. \\
+Incertidumbre & Intervalos individuales por percentiles y prueba bilateral centrada. \\
+Decisión & Ajuste de Holm para doce pruebas con nivel familiar de 0,05. \\
+Sensibilidad & Retiro sucesivo de cada zona y revisión del signo. \\
+}
 
 La figura separa la estimación de la incertidumbre individual del ajuste aplicado al conjunto de pruebas. El análisis de influencia conservó su función descriptiva y quedó fuera de la familia de contrastes.
 
 \detalleInforme{Regla de decisión}
-Para cada par se contrastó \(H_0: \rho_s=0\) frente a \(H_a: \rho_s\ne0\). Se contó como extremo cada coeficiente remuestreado \(r^*\) que satisfizo \(\vert r^*-r\vert\geq\vert r\vert\), donde \(r\) es el coeficiente observado. Con \(K\) casos extremos entre \(B\) réplicas válidas, se calculó la probabilidad bilateral aproximada \(p=(K+1)/(B+1)\).
+Para cada par se contrastó \(H_0: \rho_s=0\) frente a \(H_a: \rho_s\ne0\). Se contó como extremo cada coeficiente remuestreado \(r^*\) que satisfizo \(\vert r^*-r\vert\geq\vert r\vert\), donde \(r\) es el coeficiente observado. Con \(K\) casos extremos entre \(B\) réplicas válidas, se calculó la probabilidad bilateral aproximada mediante
+\begin{equation}\label{eq:probaz}
+ p=\frac{K+1}{B+1}.
+\end{equation}
 
-Se aplicó Holm a las doce probabilidades ordenadas de menor a mayor (R Core Team, s. f.). En la posición \(i\) se multiplicó cada valor por \(13-i\) y se tomó el máximo acumulado hasta esa posición, limitado a uno. Se rechazó la hipótesis nula del par cuando el valor ajustado fue menor o igual a 0,05.
+Se aplicó Holm a las doce probabilidades ordenadas de menor a mayor (R Core Team, s. f.). En la posición \(i\) se multiplicó cada valor por \(13-i\) y se tomó el máximo acumulado hasta esa posición, limitado a uno. Para la probabilidad ordenada \(p_{(j)}\), el ajuste en la posición \(i\) se expresa como
+\begin{equation}\label{eq:holmaz}
+ p^{\mathrm{aj}}_{(i)}=\min\left\{1,\max_{1\leq j\leq i}\left[(13-j)p_{(j)}\right]\right\}.
+\end{equation}
+Se rechazó la hipótesis nula del par cuando el valor ajustado fue menor o igual a 0,05.
 
 La nulidad específica estableció que las cuatro correlaciones de la dimensión eran cero y la general extendió esa condición a los doce pares. Bastó un rechazo ajustado dentro del conjunto correspondiente para rechazar su nulidad conjunta. La interpretación conservó el signo, la magnitud y la incertidumbre de cada asociación. La probabilidad ajustada prevaleció en la decisión incluso cuando el intervalo individual excluyó el cero. Con once zonas de uno a quince componentes, la inferencia se consideró aproximada.
 
@@ -638,6 +703,331 @@ La interpretación se circunscribió al ejercicio académico y a las condiciones
 La formulación del modelo partió de las diferencias entre las obligaciones exigibles y las atendidas. Para cada brecha se identificó la decisión que podía adoptar el responsable en el momento de la verificación. Se distinguieron las actividades de preparación, coordinación, ensayo, inspección, trazabilidad, corrección y cierre siguiendo la lógica de control por fases descrita por USACE y NAVFAC (2020).
 
 La matriz de la propuesta vinculó cada actividad con su responsable, la oportunidad de intervención, el criterio de decisión y la evidencia de atención. Una observación técnica condujo a la revisión del lote y a la comprobación de la corrección antes de continuar. El cierre mensual reunió los metrados y las liberaciones para examinar las diferencias entre lo ejecutado y lo aceptado. La definición de este flujo y de sus puntos de retorno constituyó el producto del cuarto objetivo específico.
+
+\separadorInforme{CAPÍTULO IV}{RESULTADOS}
+\capituloInforme{Resultados}
+El análisis comprendió 50 componentes del cierre de Azulmina y se organizó en torno a tres decisiones de obra. La primera correspondió a la preparación del frente, la segunda a la aceptación del trabajo y la tercera al seguimiento de las correcciones. Para cada decisión se examinó la relación entre los controles aplicados y el desempeño técnico operativo del componente. Los planos y cronogramas describen las intervenciones previstas en el proyecto. Los resultados de ejecución y los contrastes corresponden al escenario anual construido en el capítulo III.
+
+\seccionInforme{Presentación del caso y conformación de la base analítica}
+\detalleInforme{Identificación y programación del proyecto}
+El cierre de Azulmina 1 y 2 comprendió labores mineras, depósitos y otras instalaciones en el ámbito de Santa Ana de Tusi y Chango, en la provincia de Daniel Alcides Carrión. AMSAC (2026) informó que la intervención abarcó 68 pasivos localizados principalmente en las márgenes del río Ranra. La figura~\ref{fig:az1} muestra la distribución de las labores y permite situar las zonas que se emplearon para agrupar los componentes.
+
+\laminaInforme{fig:az1}{Distribución de las labores mineras de Azulmina}{1}{azulmina-1.pdf}{Extracto de CESEL, planos de cierre, p. 2, folio 23. Sector cartográfico.}
+
+La identificación individual de las labores resultó necesaria para distinguir los trabajos de cada pasivo de las instalaciones que prestaban servicio a varios frentes. En la figura~\ref{fig:az2} se aprecia la relación entre el acceso al área de intervención y la distribución prevista del campamento.
+
+\laminaInforme{fig:az2}{Acceso al área de estudio y planta del campamento}{1}{azulmina-5.pdf}{Extracto de CESEL, Memoria descriptiva, fig. 2-2, p. 14 (Google Earth), y planos de cierre, p. 4, folio 25.}
+
+El acceso y el campamento formaron parte de la organización general de la obra. La comparación de los componentes se concentró en las partidas que podían atribuirse a un código específico. En la tabla~\ref{tab:az1} se distinguen las condiciones del contrato y el período considerado para el análisis.
+
+\cuadroInforme{tab:az1}{Características del proyecto}{J{.32\linewidth}Y}{%
+Característica & Valor\\\midrule
+Proyecto & Recuperación de los servicios ecosistémicos en la parte alta de la quebrada Ranra, ex unidad minera Azulmina 1 y 2 \\
+Ubicación & Santa Ana de Tusi, Daniel Alcides Carrión, Pasco \\
+Entidad & Activos Mineros S.A.C. \\
+Alcance & Cierre físico, hidrológico y geoquímico de pasivos ambientales mineros \\
+Contrato & GL-C-053-2023, S/ 39~383~680,50 \\
+Plazo contractual & 540 días \\
+Duración programada & 539 días en la tarea resumen del cronograma \\
+Período de análisis & Enero a diciembre de 2025 \\
+}{Monto y plazo según AMSAC (2023). El plazo de la ficha coincide con el contractual. La duración corresponde al cronograma detallado, tarea 1.}
+
+El contrato de obra registró un monto de S/ 39~383~680,50 y un plazo de 540 días (AMSAC, 2023). El valor referencial de la ficha técnica, de S/ 41~474~024,38 con impuestos a precios de febrero de 2023, corresponde a la estimación previa a la contratación. Ambos importes corresponden a etapas distintas. Para medir un eventual ahorro en la ejecución se necesitaría comparar el gasto efectivo con el presupuesto de referencia para el mismo alcance.
+
+La figura~\ref{fig:az3} presenta la tarea resumen del cronograma y el inicio de las obras provisionales. La ampliación permite identificar la duración asignada a la movilización, el campamento y el replanteo.
+
+\laminaInforme{fig:az3}{Programación general y apertura de los trabajos preliminares}{2}{azulmina-1.pdf}{Extracto de CESEL, Cronograma detallado 4.13.1, Rev. 0, p. 1. Vista general y ampliación de tareas 1 a 7.}
+
+La tarea resumen consignó 539 días, uno menos que el plazo contractual. Se mantuvo la duración indicada en cada fuente porque el cronograma por sí mismo carece de información suficiente para atribuir esa diferencia a un cambio contractual. Para el cálculo del avance se utilizó el programa correspondiente a 2025. El horizonte completo de la obra quedó como referencia para ubicar las actividades dentro de la secuencia general.
+
+\detalleInforme{Conformación de la base analítica}
+La correspondencia entre el inventario y el presupuesto se reconstruyó a partir del identificador de cada pasivo. En la figura~\ref{fig:az4} se muestran los códigos y las coordenadas de las bocaminas que sirvieron de punto de partida para la consulta de las partidas.
+
+\laminaInforme{fig:az4}{Identificación de bocaminas y coordenadas UTM}{2}{azulmina-5.pdf}{Extracto de CESEL, Memoria descriptiva, cuadro 1.2-1, p. 10. Primeros registros.}
+
+El código 113 permitió seguir la misma intervención desde el inventario hasta el rubro 02.01.01 del cronograma valorizado. La figura~\ref{fig:az5} muestra el detalle que se conservó para identificar los trabajos y sus unidades de medida.
+
+\laminaInforme{fig:az5}{Partidas, metrados y precios de la bocamina 113}{2}{azulmina-2.pdf}{Extracto de CESEL, Cronograma valorizado 4.13.2, Rev. 0, p. 1. Cabecera y extracto del rubro 02.01.01.}
+
+La bocamina 113 reunió 36 partidas. Al mantener el ítem dentro del código fue posible distinguir las cantidades de cada actividad y reunir sus importes sin volver a contar el subtotal del rubro. El componente aportó una fila al contraste, al igual que los demás casos. La tabla~\ref{tab:az2} presenta los distintos niveles de registro que intervinieron en la consolidación.
+
+\cuadroInforme{tab:az2}{Cobertura de la base analítica}{Y r Y}{%
+Registro & Cantidad & Unidad de conteo\\\midrule
+Marco & 68 & Componentes MINEM \\
+Muestra & 50 & Componentes MINEM \\
+Agrupación & 11 & Zonas \\
+Desagregación & 1073 & Partidas \\
+Preparación & 4292 & Requisitos exigibles \\
+Coordinación & 724 & Acuerdos \\
+Verificación & 2056 & Ensayos requeridos \\
+Inspección & 1313 & Inspecciones exigibles \\
+Documentación & 4442 & Registros exigibles \\
+Corrección & 316 & Acciones exigibles \\
+Programación & 544 & Hitos \\
+Conformidad & 1313 & Lotes evaluados \\
+Seguimiento & 1313 & Lotes seguidos \\
+Indicadores & 12 & Medidas por componente \\
+Base analítica & 600 & Cocientes válidos \\
+}{Inventario, Partidas, Controles y Desempeno. Los lotes evaluados y seguidos se presentan por función. No deben sumarse.}
+
+Las 1073 partidas dieron lugar a 4292 requisitos previos, a razón de cuatro por partida. Los 1313 lotes se consideraron en dos momentos de la evaluación. El primero correspondió a la decisión inicial de conformidad y el segundo al seguimiento del trabajo que permaneció sin correcciones. La coincidencia de ambos totales permitió conservar la misma cobertura de lotes en los dos indicadores.
+
+Los 2056 ensayos constituyeron un universo distinto. Un lote podía requerir varias determinaciones, por lo que la conformidad de los ensayos se calculó respecto de las pruebas válidas y la aceptación de los lotes, respecto de las unidades evaluadas. La base final reunió doce indicadores para cada uno de los 50 componentes, calculados con las ecuaciones~\ref{eq:proporcion} a~\ref{eq:conservado}.
+
+\seccionInforme{Aplicación del sistema de control y aseguramiento de calidad}
+La preparación de las partidas se examinó en función de las condiciones que debían cumplirse antes de su inicio. La figura~\ref{fig:az6} presenta la planta y el perfil de la bocamina 113. Las dos vistas permiten ubicar la intervención en el acceso de la labor y reconocer la geometría a la que se refieren los requisitos técnicos.
+
+\laminaInforme{fig:az6}{Bocamina 113, planta y perfil longitudinal}{1}{azulmina-6.pdf}{Extracto de CESEL, planos de cierre, p. 5, folio 26. Zona 7, planta y perfil A-A'.}
+
+En este componente, 113 de los 144 requisitos se cumplieron antes del inicio de las partidas, lo que representó el 78,47\,\%. En la coordinación se atendieron dentro del plazo 15 de 22 acuerdos, equivalentes al 68,18\,\%. La diferencia entre los dos porcentajes refleja la distinta cobertura de las obligaciones de preparación y de los compromisos de coordinación. La tabla~\ref{tab:az3} resume el comportamiento de los seis indicadores en la muestra.
+
+\cuadroInforme{tab:az3}{Control y aseguramiento de calidad}{lYrrrrrrr}{%
+ID & Indicador & n & Media & Mediana & DE & Mín. & Máx. & RIC\\\midrule
+P1 & Requisitos previos cumplidos & 50 & 83,66 & 83,81 & 9,80 & 59,09 & 100,00 & 14,25 \\
+P2 & Acuerdos cumplidos en plazo & 50 & 77,03 & 78,36 & 14,34 & 43,75 & 100,00 & 20,45 \\
+P3 & Ensayos ejecutados oportunamente & 50 & 86,02 & 87,38 & 8,12 & 58,06 & 100,00 & 10,06 \\
+P4 & Inspecciones previas a la liberación & 50 & 90,04 & 91,08 & 8,67 & 70,00 & 100,00 & 14,11 \\
+P5 & Registros con cinco campos completos & 50 & 89,69 & 91,94 & 8,36 & 66,67 & 100,00 & 8,86 \\
+P6 & Acciones correctivas verificadas en plazo & 50 & 79,73 & 83,33 & 23,74 & 0,00 & 100,00 & 32,14 \\
+}{Media, mediana y extremos en porcentaje. Desviación estándar (DE) y rango intercuartílico (RIC) en puntos porcentuales. Cada componente tuvo el mismo peso.}
+
+Las inspecciones previas a la liberación alcanzaron la media más alta, con 90,04\,\%, seguidas por la integridad de los registros, con 89,69\,\%. La distancia entre ambas medias fue de 0,35 puntos porcentuales. En la mitad central de los componentes, la dispersión de las inspecciones llegó a 14,11 puntos porcentuales y la de los registros completos a 8,86. La proximidad de los promedios coexistió así con diferencias en la regularidad del cumplimiento.
+
+Los acuerdos atendidos en plazo presentaron la media más baja, con 77,03\,\%. La mayor variación correspondió a la verificación oportuna de acciones correctivas, cuyos porcentajes abarcaron todo el intervalo entre 0 y 100\,\%. En este último indicador, el rango intercuartílico alcanzó 32,14 puntos porcentuales. Para interpretar los extremos se consideró el número de acciones exigibles en cada componente, dado que una sola verificación cambia en 20 puntos porcentuales el resultado de un componente con cinco acciones.
+
+La oportunidad de los ensayos alcanzó una mediana de 87,38\,\%. El universo de pruebas exigibles depende del material y del tipo de control. La figura~\ref{fig:az7} recoge las frecuencias previstas para distintas combinaciones de ensayo y material.
+
+\laminaInforme{fig:az7}{Frecuencias mínimas de ensayo de aseguramiento de calidad}{1}{azulmina-3.pdf}{Extracto de CESEL, Manual de CQA, apartado 5.9, tabla 5.9-1, p. 13.}
+
+La lectura por columnas permite distinguir los controles correspondientes a la grava de drenaje, la cama de arena y los materiales de relleno. En la bocamina 113 se consideraron oportunos 75 de 83 ensayos y se efectuaron las 42 inspecciones previas a la liberación. En consecuencia, aun con cobertura completa de las inspecciones, ocho ensayos quedaron fuera del momento previsto. El resultado de cada prueba se examinó por separado.
+
+\seccionInforme{Desempeño técnico operativo}
+El desempeño se examinó con dos medidas de cumplimiento físico, dos de conformidad inicial y dos de ejecución sin retrabajo. La tabla~\ref{tab:az4} muestra cómo varió cada medida entre componentes cuando todos recibieron el mismo peso.
+
+\cuadroInforme{tab:az4}{Desempeño técnico operativo}{lYrrrrrrr}{%
+ID & Indicador & n & Media & Mediana & DE & Mín. & Máx. & RIC\\\midrule
+D1 & Avance físico ponderado por precios base & 50 & 87,36 & 86,73 & 7,67 & 64,45 & 99,61 & 10,65 \\
+D2 & Hitos oportunos & 50 & 80,16 & 81,82 & 13,55 & 50,00 & 100,00 & 17,11 \\
+D3 & Conformidad inicial de lotes & 50 & 85,72 & 88,44 & 11,49 & 47,83 & 100,00 & 12,79 \\
+D4 & Conformidad inicial de ensayos & 50 & 89,53 & 89,29 & 8,75 & 70,00 & 100,00 & 17,28 \\
+D5 & Lotes sin retrabajo & 50 & 92,11 & 94,37 & 8,34 & 64,71 & 100,00 & 11,09 \\
+D6 & Ejecución sin retrabajo a precios base & 50 & 97,85 & 99,17 & 3,15 & 85,74 & 100,00 & 3,56 \\
+}{Media, mediana y extremos en porcentaje. Desviación estándar (DE) y rango intercuartílico (RIC) en puntos porcentuales. Cada componente tuvo el mismo peso.}
+
+El avance ponderado alcanzó una media de 87,36\,\%, frente al 80,16\,\% de los hitos cumplidos en plazo. La distancia de 7,20 puntos porcentuales entre ambos promedios indica que el cumplimiento relativo fue mayor al considerar las cantidades ejecutadas que al contabilizar las entregas oportunas. La mediana de los hitos se situó en 81,82\,\% y su rango intercuartílico superó en 6,46 puntos al del avance.
+
+La conformidad inicial de los ensayos registró una media de 89,53\,\% y la de los lotes llegó a 85,72\,\%. La diferencia se aprecia en el componente 5, cuya configuración se presenta en la figura~\ref{fig:az8}. La vista en planta delimita la extensión del depósito y la sección permite reconocer los elementos que integran la intervención.
+
+\laminaInforme{fig:az8}{Relave 5, vista en planta y sección transversal}{1}{azulmina-7.pdf}{Extracto de CESEL, Memoria descriptiva, figs. 3-48 y 3-49, p. 69.}
+
+El componente 5 reunió 147 ensayos iniciales conformes sobre 147 válidos. De los 80 lotes evaluados se aceptaron 67 en primera instancia, equivalentes al 83,75\,\%. Los datos consolidados permiten reconocer la diferencia entre ambas decisiones. La identificación del requisito que motivó cada observación exigiría consultar el dictamen individual de los trece lotes restantes.
+
+En el conjunto de componentes, el porcentaje medio de lotes sin retrabajo fue de 92,11\,\%, mientras que la proporción media del metrado conservado a precios base alcanzó 97,85\,\%. Un lote se clasificó como afectado incluso cuando la corrección comprendió una parte de su extensión. La ponderación por cantidades recogió únicamente la fracción intervenida, lo que explica por qué ambas medidas pueden diferir dentro de una misma unidad de análisis.
+
+\seccionInforme{Condiciones del análisis estadístico}
+El cotejo de los identificadores y los denominadores permitió conservar los 50 componentes en todos los contrastes. La tabla~\ref{tab:az5} reúne las comprobaciones que determinaron el tratamiento de los empates y la agrupación por zona.
+
+\cuadroInforme{tab:az5}{Condiciones del análisis}{J{.24\linewidth}YY}{%
+Comprobación & Resultado & Decisión metodológica\\\midrule
+Identificación & 50 códigos únicos & Una fila anual por componente. \\
+Integridad & 600 cocientes comprobados con denominador positivo & Conservar los 50 casos por par. \\
+Variación & 12 indicadores variables & Calcular rho de Spearman. \\
+Empates & 20 casos al 100 \% en P6 & Asignar rangos medios. \\
+Agrupación & 11 zonas de 1 a 15 casos. Z7 y Z8 suman 26. & Remuestrear zonas completas y comprobar la sensibilidad por exclusión. \\
+Multiplicidad & 12 pruebas bilaterales & Aplicar Holm en una familia con \(\alpha\) = 0,05. \\
+}{La zona representa una aproximación al frente compartido.}
+
+Veinte componentes alcanzaron el 100\,\% en la verificación oportuna de acciones correctivas. Estos casos compartieron el rango medio de las posiciones superiores de la distribución. La concentración en el máximo redujo la capacidad de distinguir entre ellos por medio de ese indicador, aun cuando el número de obligaciones atendidas fuera distinto.
+
+Las zonas 7 y 8 reunieron 15 y 11 componentes, respectivamente. En conjunto representaron el 52\,\% de la muestra. Para examinar la influencia de esa concentración se comparó cada coeficiente con las once estimaciones obtenidas al retirar una zona por turno. El análisis de sensibilidad se centró en el signo y la variación del coeficiente. Las decisiones de significación se tomaron con la muestra completa y el ajuste de Holm.
+
+\seccionInforme{Contrastación de las hipótesis específicas}
+Los contrastes se organizaron por pares de dimensiones y se calcularon con las ecuaciones~\ref{eq:spearmanaz} a~\ref{eq:holmaz}. En cada grupo se examinó la hipótesis nula de que las cuatro correlaciones eran iguales a cero. La decisión se basó en las probabilidades ajustadas dentro de la familia de doce pruebas bilaterales, con un nivel de significación de 0,05.
+
+\detalleInforme{Relación de la planificación y la coordinación con el cumplimiento físico programado}
+La secuencia de la bocamina 113 permite situar la primera hipótesis en un frente concreto. En la figura~\ref{fig:az9} se distinguen las tareas de habilitación interior y su ubicación antes de los trabajos de cierre de la labor.
+
+\laminaInforme{fig:az9}{Secuencia de habilitación interior de la bocamina 113}{3}{azulmina-2.pdf}{Extracto de CESEL, Cronograma detallado 4.13.1, p. 1. Cabecera y tareas 64 a 71, sector ampliado.}
+
+El programa de la bocamina reunió actividades de limpieza, acondicionamiento del acceso y ventilación. En el corte anual, el importe ejecutado a precios base alcanzó S/ 28~624,60 de los S/ 31~964,88 programados, equivalentes a un avance de 89,55\,\%. De los 16 hitos previstos se atendieron 13 en plazo. Este último resultado situó la oportunidad de las entregas en 81,25\,\%. La tabla~\ref{tab:az6} presenta las asociaciones correspondientes a los 50 componentes.
+
+\cuadroInforme{tab:az6}{Planificación y cumplimiento físico}{lrrrrrrY}{%
+Par & n & \(\rho_s\) & LI & LS & \(p\) & \(p\) Holm & Decisión\\\midrule
+P1 \(\times\) D1 & 50 & 0,5767 & 0,3077 & 0,7604 & 0,0006 & 0,0060 & Rechazar \(H_0\) \\
+P1 \(\times\) D2 & 50 & 0,5638 & 0,4332 & 0,7450 & 0,0001 & 0,0012 & Rechazar \(H_0\) \\
+P2 \(\times\) D1 & 50 & 0,3900 & 0,1818 & 0,6888 & 0,0013 & 0,0117 & Rechazar \(H_0\) \\
+P2 \(\times\) D2 & 50 & 0,1990 & -0,2165 & 0,4751 & 0,2493 & 0,7479 & No rechazar \(H_0\) \\
+}{LI y LS son los límites del intervalo individual del 95 \%. La decisión sobre la nulidad de cada par se tomó con la probabilidad bilateral ajustada por Holm.}
+
+La preparación de las partidas presentó asociaciones positivas con el avance ponderado (\(\rho_s=0{,}5767\)) y con los hitos oportunos (\(\rho_s=0{,}5638\)). En el análisis por exclusión de zonas, el primer coeficiente varió entre 0,538 y 0,652 y el segundo entre 0,532 y 0,604. Ambos conservaron el signo positivo al retirar sucesivamente cada bloque.
+
+El cumplimiento de acuerdos se relacionó con el avance ponderado, con un coeficiente de 0,3900 y una probabilidad ajustada de 0,0117. Frente a los hitos, el coeficiente descendió a 0,1990 y el intervalo individual incluyó valores de ambos signos. La evidencia para este último par resultó insuficiente para rechazar su nulidad.
+
+Tres de los cuatro pares cumplieron el criterio de decisión, por lo que se rechazó la nulidad conjunta de la primera hipótesis específica. La preparación del frente fue la práctica que mantuvo una asociación significativa con las dos medidas de cumplimiento físico.
+
+\detalleInforme{Relación del control y la verificación técnica con la conformidad técnico constructiva}
+La segunda hipótesis examinó la relación entre la oportunidad de los controles y la aceptación inicial. En la figura~\ref{fig:az10} se muestra el depósito 66 junto con el detalle de los subdrenes, que permite reconocer la posición de los elementos sujetos a inspección antes de quedar cubiertos.
+
+\laminaInforme{fig:az10}{Depósito 66 y sección típica de subdrenes}{1}{azulmina-8.pdf}{Extracto de CESEL, Memoria descriptiva, figs. 3-50 y 3-51, pp. 73 y 74.}
+
+En el depósito 66 se efectuaron oportunamente 154 de 199 ensayos y se registraron 95 inspecciones previas a la liberación de 127 lotes. La conformidad inicial alcanzó 101 de los 127 lotes y 153 de los 199 ensayos. El parecido entre los conteos de ensayos oportunos y conformes deja abierta la identificación de cuáles pruebas reunieron ambas condiciones, pues los totales se consolidaron por componente.
+
+La figura~\ref{fig:az11} corresponde a una intervención diferente. En ella se presentan las condiciones de aceptación del relleno compactado con material coluvial de la bocamina 13830.
+
+\laminaInforme{fig:az11}{Criterios de aceptación del relleno de la bocamina 13830}{1}{azulmina-2.pdf}{Extracto de CESEL, Especificaciones técnicas de minas, ítem 02.01.02.01.03, pp. 75 y 76, apartados A y D.}
+
+La especificación distingue el control del procedimiento de colocación del examen de las propiedades del material. En la bocamina 13830 se registraron 16 inspecciones previas sobre 16 exigibles y se aceptaron inicialmente los 16 lotes. Entre los 29 ensayos iniciales, 28 resultaron conformes. La tabla~\ref{tab:az7} resume los cuatro cruces que permitieron evaluar esta dimensión.
+
+\cuadroInforme{tab:az7}{Verificación y conformidad técnica}{lrrrrrrY}{%
+Par & n & \(\rho_s\) & LI & LS & \(p\) & \(p\) Holm & Decisión\\\midrule
+P3 \(\times\) D3 & 50 & 0,4735 & 0,1647 & 0,7845 & 0,0029 & 0,0232 & Rechazar \(H_0\) \\
+P3 \(\times\) D4 & 50 & 0,4420 & 0,1754 & 0,6191 & 0,0032 & 0,0232 & Rechazar \(H_0\) \\
+P4 \(\times\) D3 & 50 & 0,5710 & 0,4280 & 0,7714 & 0,0001 & 0,0012 & Rechazar \(H_0\) \\
+P4 \(\times\) D4 & 50 & 0,5373 & 0,0805 & 0,7932 & 0,0145 & 0,0725 & No rechazar \(H_0\) \\
+}{LI y LS son los límites del intervalo individual del 95 \%. La decisión sobre la nulidad de cada par se tomó con la probabilidad bilateral ajustada por Holm.}
+
+La relación de mayor magnitud se presentó entre las inspecciones previas a la liberación y la conformidad inicial de los lotes, con \(\rho_s=0{,}5710\) y \(p\) ajustada de 0,0012. Al retirar una zona por turno, el coeficiente se mantuvo entre 0,517 y 0,664. La oportunidad de los ensayos también se relacionó positivamente con la aceptación de lotes y con la conformidad de ensayos, con probabilidades ajustadas de 0,0232 en ambos casos.
+
+El cruce de inspecciones previas con ensayos iniciales conformes presentó un coeficiente de 0,5373. Aunque el intervalo individual del 95\,\% excluyó el cero, la probabilidad bilateral de 0,0145 pasó a 0,0725 después del ajuste. Con el criterio familiar, la evidencia fue insuficiente para rechazar la nulidad de este par. Con tres asociaciones positivas significativas, se rechazó la nulidad conjunta de la segunda hipótesis específica.
+
+\detalleInforme{Relación de la gestión de deficiencias y la trazabilidad con la ejecución sin retrabajo}
+La tercera hipótesis relacionó la integridad del registro y la oportunidad de la verificación con el trabajo que permaneció libre de correcciones. La figura~\ref{fig:az12} presenta el tratamiento previsto para una deficiencia desde su identificación hasta la comprobación de la actuación adoptada.
+
+\laminaInforme{fig:az12}{Tratamiento de las deficiencias del trabajo}{2}{azulmina-4.pdf}{Extracto de CESEL, Manual de CQA, apartado 12, p. 38.}
+
+El registro de una desviación y la intervención material sobre el lote representan momentos diferentes. En la muestra, 191 lotes quedaron fuera de la conformidad inicial y 104 presentaron retrabajo. La diferencia entre ambos recuentos impide utilizar el número de rechazos iniciales como sustituto directo de la frecuencia de correcciones físicas. La tabla~\ref{tab:az8} presenta las asociaciones obtenidas.
+
+\cuadroInforme{tab:az8}{Trazabilidad y ejecución sin retrabajo}{lrrrrrrY}{%
+Par & n & \(\rho_s\) & LI & LS & \(p\) & \(p\) Holm & Decisión\\\midrule
+P5 \(\times\) D5 & 50 & -0,3891 & -0,5549 & -0,1116 & 0,0059 & 0,0354 & Rechazar \(H_0\) \\
+P5 \(\times\) D6 & 50 & -0,2758 & -0,4895 & -0,0868 & 0,0162 & 0,0725 & No rechazar \(H_0\) \\
+P6 \(\times\) D5 & 50 & -0,0930 & -0,2700 & 0,1780 & 0,3557 & 0,7479 & No rechazar \(H_0\) \\
+P6 \(\times\) D6 & 50 & -0,0236 & -0,2433 & 0,1543 & 0,7704 & 0,7704 & No rechazar \(H_0\) \\
+}{LI y LS son los límites del intervalo individual del 95 \%. La decisión sobre la nulidad de cada par se tomó con la probabilidad bilateral ajustada por Holm.}
+
+La integridad de los registros se relacionó inversamente con la proporción de lotes sin retrabajo. El coeficiente fue de \(-0{,}3891\), con una probabilidad ajustada de 0,0354. Los componentes con posiciones más altas en integridad documental tendieron a ocupar posiciones más bajas en la proporción de lotes conservados. Al excluir una zona por vez, el coeficiente permaneció entre \(-0{,}442\) y \(-0{,}292\).
+
+La figura~\ref{fig:az13} muestra los campos previstos para el informe diario de inspección. Su contenido permite distinguir la descripción del trabajo observado de las decisiones que siguieron al hallazgo.
+
+\laminaInforme{fig:az13}{Contenido de los informes diarios de inspección}{2}{azulmina-3.pdf}{Extracto de CESEL, Manual de CQA, apartado 13.1, pp. 38 y 39.}
+
+Para determinar si las correcciones originaron una mayor actividad de registro habría que conocer la fecha de apertura de cada incidencia y las sucesivas anotaciones del lote. El corte anual conservó los recuentos de ambos procesos. La asociación inversa se interpretó, por tanto, como una coincidencia entre posiciones relativas dentro del escenario analizado.
+
+Al ponderar el trabajo conservado por precios base, la asociación con la integridad documental alcanzó \(-0{,}2758\), con una probabilidad ajustada de 0,0725. Los dos cruces de acciones verificadas en plazo tampoco alcanzaron significación. Se rechazó la nulidad conjunta de la tercera hipótesis por el resultado de P5 con D5. El alcance del hallazgo se circunscribió a la frecuencia de lotes sin retrabajo.
+
+\seccionInforme{Contrastación de la hipótesis general}
+La hipótesis nula general planteó que las doce correlaciones entre los indicadores de calidad y desempeño eran iguales a cero. La tabla~\ref{tab:az9} presenta el balance de los contrastes por dimensión, con la dirección de las asociaciones que conservaron significación después del ajuste de Holm.
+
+\cuadroInforme{tab:az9}{Contraste conjunto}{YrrrrY}{%
+Hipótesis & Pares & Positivos & Inversos & Sin significación & Decisión\\\midrule
+H1 & 4 & 3 & 0 & 1 & Rechazar \(H_0\) \\
+H2 & 4 & 3 & 0 & 1 & Rechazar \(H_0\) \\
+H3 & 4 & 0 & 1 & 3 & Rechazar \(H_0\) \\
+General & 12 & 6 & 1 & 5 & Rechazar \(H_0\) \\
+}{Las columnas de signo incluyen solo asociaciones significativas después del ajuste. La fila general reúne los mismos doce pares.}
+
+Se rechazó la hipótesis nula general. Siete de los doce pares presentaron probabilidades ajustadas iguales o inferiores a 0,05. Las seis asociaciones positivas se distribuyeron entre la planificación y la verificación técnica. La única relación inversa significativa correspondió a la integridad de los registros y la frecuencia de lotes sin retrabajo. La figura~\ref{fig:az14} presenta la magnitud de los coeficientes y sus intervalos individuales.
+
+\laminaInforme{fig:az14}{Asociaciones entre control y desempeño}{3}{azulmina-6.pdf}{Elaboración propia. Los puntos rellenos indican significación tras Holm. Los segmentos representan intervalos individuales del 95\,\%.}
+
+La posición de los puntos respecto del cero permite distinguir la dirección de las asociaciones. Los dos coeficientes positivos más altos correspondieron a la preparación de las partidas con el avance ponderado y a las inspecciones previas con la conformidad de los lotes. Sus estimaciones fueron próximas, con valores de 0,5767 y 0,5710, respectivamente. El análisis evaluó cada correlación frente a cero y dejó fuera de su alcance la prueba de diferencias entre ellas.
+
+Dos pares ilustran la importancia de distinguir la estimación individual de la decisión conjunta. En P4 con D4 y en P5 con D6, los intervalos individuales excluyeron el cero y la probabilidad ajustada alcanzó 0,0725. Ambos quedaron entre las cinco asociaciones que carecieron de significación familiar. La conclusión general se sustentó en los siete pares restantes y conservó las diferencias de dirección entre dimensiones.
+
+\seccionInforme{Propuesta de modelo de control de calidad}
+\detalleInforme{Diagnóstico de las brechas de cumplimiento}
+Para establecer las prioridades de seguimiento se calculó la cantidad de obligaciones que quedó fuera del criterio de cumplimiento. En la descripción de los componentes, una unidad con pocas partidas recibió el mismo peso que un depósito con numerosas actividades. Para el diagnóstico gerencial se sumaron primero los recuentos de los 50 componentes, de manera que cada obligación tuvo el mismo peso dentro del indicador correspondiente.
+
+La brecha absoluta del indicador \(k\) se obtuvo mediante la ecuación~\ref{eq:brechaaz}.
+\begin{equation}\label{eq:brechaaz}
+ B_k=\sum_{i=1}^{50}N_{ik}-\sum_{i=1}^{50}n_{ik}.
+\end{equation}
+En esta expresión, \(N_{ik}\) es el total de referencia del componente \(i\) y \(n_{ik}\) es la cantidad que cumplió el criterio del indicador \(k\). La diferencia conserva la unidad de origen. Para el avance y la ejecución sin retrabajo se emplearon los importes ponderados con los precios base definidos en el capítulo III.
+
+La ecuación~\ref{eq:relaz} expresa el peso de la brecha en el total correspondiente.
+\begin{equation}\label{eq:relaz}
+ b_k=100\,\frac{B_k}{\sum_{i=1}^{50}N_{ik}},
+ \qquad \sum_{i=1}^{50}N_{ik}>0.
+\end{equation}
+La brecha relativa \(b_k\) se expresa entre 0 y 100\,\%. El cero representa el cumplimiento de la totalidad de las obligaciones. En la preparación de las partidas se atendieron 3552 de los 4292 requisitos, de modo que la diferencia fue de 740. Al dividir ese faltante entre los 4292 requisitos exigibles se obtuvo una brecha de 17,24\,\%. La tabla~\ref{tab:az10} reúne el diagnóstico de los doce indicadores.
+
+\cuadroInforme{tab:az10}{Diagnóstico de brechas}{lYrrrrr}{%
+ID & Unidad & Cumple & Total & Brecha & Tasa (\%) & Falta (\%)\\\midrule
+P1 & Requisitos & 3~552 & 4~292 & 740 & 82,76 & 17,24 \\
+P2 & Acuerdos & 557 & 724 & 167 & 76,93 & 23,07 \\
+P3 & Ensayos & 1~744 & 2~056 & 312 & 84,82 & 15,18 \\
+P4 & Inspecciones & 1~166 & 1~313 & 147 & 88,80 & 11,20 \\
+P5 & Registros & 3~975 & 4~442 & 467 & 89,49 & 10,51 \\
+P6 & Acciones & 252 & 316 & 64 & 79,75 & 20,25 \\
+D1 & S/ & 16~085~904,06 & 19~363~465,03 & 3~277~560,97 & 83,07 & 16,93 \\
+D2 & Hitos & 431 & 544 & 113 & 79,23 & 20,77 \\
+D3 & Lotes & 1~122 & 1~313 & 191 & 85,45 & 14,55 \\
+D4 & Ensayos & 1~843 & 2~056 & 213 & 89,64 & 10,36 \\
+D5 & Lotes & 1~209 & 1~313 & 104 & 92,08 & 7,92 \\
+D6 & S/ & 15~669~427,43 & 16~085~904,06 & 416~476,63 & 97,41 & 2,59 \\
+}{Los porcentajes se calcularon sobre los totales agrupados. En D1 y D6 se valorizaron las cantidades con los precios base.}
+
+Los acuerdos presentaron la mayor brecha relativa entre las prácticas de calidad. De los 724 compromisos, 167 quedaron fuera del plazo, equivalentes al 23,07\,\%. En las acciones correctivas, la diferencia alcanzó 64 de 316 verificaciones exigibles, es decir, 20,25\,\%. Estos dos resultados orientaron la asignación de fechas de vencimiento y responsables en el seguimiento de las obligaciones.
+
+La preparación concentró el mayor número de requisitos sin atención oportuna. Para dimensionar el trabajo de revisión interesó conservar los 740 casos junto con la tasa relativa, pues el volumen de verificaciones que debe atender el equipo depende de la cantidad de partidas. En la inspección, la diferencia fue de 147 actuaciones previas a la liberación, sobre un total de 1313 exigibles. El registro del momento de inspección se incorporó al punto de decisión que precede a la continuidad del trabajo.
+
+El avance físico ponderado alcanzó el 83,07\,\% del programa agregado, frente al 87,36\,\% obtenido al promediar los porcentajes individuales. El componente 5 ilustra el efecto de la ponderación. Su programa representó S/ 3~378~469,00 y su avance fue de 69,14\,\%. Al sumar los importes, este componente tuvo una participación mayor que la bocamina 113, cuyo programa fue de S/ 31~964,88. La diferencia entre los dos cálculos respondió al peso que recibió cada intervención.
+
+La brecha de ejecución sin retrabajo fue de S/ 416~476,63 a precios base, equivalente al 2,59\,\% del importe ejecutado. El depósito 66 concentró S/ 282~604,42 de ese valor, obtenido al restar S/ 7~526~459,12 de S/ 7~809~063,54. Para estimar el costo adicional de corregir los trabajos se requerirían los consumos efectivos de recursos empleados en la corrección. La cifra del diagnóstico expresa el valor de las cantidades afectadas.
+
+\detalleInforme{Estructura del modelo}
+La propuesta organizó las responsabilidades en cuatro fases de gestión. La primera reúne la preparación y la coordinación del frente. La segunda comprende los ensayos y la inspección. La tercera vincula la trazabilidad con el tratamiento de las correcciones. La cuarta concilia los trabajos liberados y los metrados del período. La figura~\ref{fig:az15} presenta las funciones del personal de calidad que sirvieron de referencia para distribuir las decisiones.
+
+\laminaInforme{fig:az15}{Responsabilidades de aseguramiento y control de calidad}{1}{azulmina-4.pdf}{Extracto de CESEL, Manual de CQA, apartados 2.1 y 2.3, pp. 5 y 6. Extractos.}
+
+La responsabilidad de preparar el frente recae en planificación y control de calidad. Durante la ejecución, el laboratorio aporta los resultados de ensayo y el ingeniero de aseguramiento examina el cumplimiento de las condiciones de liberación. Cuando se identifica una deficiencia, el contratista ejecuta la corrección y el responsable de la verificación registra el dictamen posterior. La tabla~\ref{tab:az11} especifica la intervención prevista en cada una de las siete etapas.
+
+\cuadroInforme{tab:az11}{Modelo gerencial de control}{J{.21\linewidth}J{.22\linewidth}YJ{.2\linewidth}}{%
+Etapa y par & Responsable & Momento y decisión & Evidencia\\\midrule
+Preparación\newline P1 · D1 & Planificación y QC & Antes de iniciar cada partida. Cotejar cuatro requisitos. Si falta uno, devolver al responsable antes de autorizar. & Lista firmada y versión del plano \\
+Coordinación\newline P2 · D2 & Residente e ingeniero & Diario y semanal. Asignar fecha y responsable. Al vencer, registrar el desvío y escalarlo en la reunión de avance. & Acta y cronograma vigente \\
+Ensayo\newline P3 · D4 & QC y laboratorio & Antes de cubrir o liberar. Identificar material y frecuencia aplicable. Si falta resultado exigible, retener el lote. & Plan y reporte inicial \\
+Inspección\newline P4 · D3 & Ingeniero de CQA & Antes de liberar cada lote. Comparar con la especificación. Registrar la primera decisión. Si falla, abrir deficiencia. & Protocolo inicial por lote \\
+Trazabilidad\newline P5 · D5 & Control documental & Al registrar y al cierre diario. Revisar cinco campos. Conservar el original y vincular cada corrección al lote. & Historial de versiones \\
+Corrección\newline P6 · D6 & Contratista e ingeniero & Aviso inmediato y verificación antes de continuar. Acordar plazo según gravedad. Corregir, repetir ensayo y escalar demoras relevantes. Si falla, mantener abierto. & Ficha de deficiencia y reensayo \\
+Cierre\newline D1 a D6 & Supervisión y costos & Por lote y al corte mensual. Exigir liberación documentada y conciliar metrados. Devolver diferencias a revisión. & Acta y consolidado mensual \\
+}{QC designa el control de calidad y CQA, el aseguramiento de calidad de la construcción. Los pares expresan responsabilidades de seguimiento.}
+
+Los pares de indicadores de la matriz señalan qué información se consulta en cada etapa. El seguimiento de los acuerdos junto con las fechas de los hitos se mantuvo por su utilidad para localizar vencimientos. En el contraste estadístico, esa relación fue una de las cinco que quedaron por encima del umbral de significación. Su inclusión en el modelo obedece a la necesidad operativa de identificar al responsable de resolver un compromiso antes de la entrega.
+
+\detalleInforme{Funcionamiento del modelo}
+El flujo comienza con la revisión de los cuatro requisitos de la partida. Cuando falta una autorización, el responsable de planificación identifica la condición abierta, asigna la atención y registra la fecha de la nueva revisión. La figura~\ref{fig:az16} muestra las decisiones que conducen a la liberación del lote y los puntos a los que retorna el expediente de control cuando se detecta una observación.
+
+\laminaInforme{fig:az16}{Flujo de autorización, corrección y liberación}{2}{azulmina-6.pdf}{Elaboración propia. Las salidas laterales indican la acción necesaria para volver al punto de verificación.}
+
+La autorización de inicio habilita la ejecución de la partida. Antes de cubrir el trabajo, el responsable de calidad identifica el lote, coteja las pruebas requeridas y comprueba la disponibilidad del resultado inicial. Una prueba exigible sin resultado mantiene el lote en espera. Si el dictamen es desfavorable, se registra la característica observada, se delimita la cantidad afectada y se establece el plazo para atender la deficiencia.
+
+Una vez ejecutada la corrección, el ingeniero verifica el trabajo y vincula el resultado con el registro de origen. El primer dictamen conserva su fecha y su valor para el cálculo de la conformidad inicial. La nueva decisión documenta la condición del lote después de la intervención. Si la revisión del historial revela un campo incompleto, el expediente vuelve al responsable documental para recuperar el soporte correspondiente y conservar la secuencia de actuaciones.
+
+El componente 113 ilustra la utilidad de esta separación. En su registro, 41 de los 42 lotes obtuvieron conformidad inicial y los 42 se conservaron sin retrabajo físico. Para cerrar el caso del lote observado, el modelo exige documentar la disposición adoptada. El registro agregado indica la diferencia entre los dos recuentos y deja a la revisión del soporte individual la identificación de la actuación concreta.
+
+\detalleInforme{Seguimiento por componente y cierre mensual}
+Al cierre de cada jornada, el responsable documental revisa la identificación del componente, la partida y el lote, el momento de la inspección, el criterio aplicado, el resultado con su soporte y el responsable de la decisión. Los registros que requieren corrección conservan su versión inicial y la referencia a la actualización. La reunión semanal de avance concentra los acuerdos vencidos y las acciones próximas a su fecha límite.
+
+En el corte mensual, la supervisión y el equipo de costos concilian las cantidades ejecutadas con los lotes liberados. Cuando una corrección afecta solo una parte de la partida, se registra la cantidad intervenida en la unidad de origen y se mantiene el precio base para la comparación con el programa. Si un lote tiene varios informes de seguimiento, su identificador permite reconstruir el historial y contarlo una sola vez.
+
+El consolidado mensual conserva para cada indicador los dos términos de la razón y la fecha de corte. La tasa acumulada se obtiene de los totales del período, con revisión de las obligaciones que permanecen abiertas entre dos cortes. La tabla~\ref{tab:az10} proporciona la referencia para dimensionar las brechas y la tabla~\ref{tab:az11} identifica el responsable de atenderlas. La propuesta quedó definida mediante estas reglas de operación y seguimiento. Su efecto sobre el desempeño corresponde a una evaluación posterior a la implementación.
+
+\seccionInforme{Síntesis de resultados según los objetivos}
+La tabla~\ref{tab:az12} vincula cada objetivo con la evidencia obtenida y distingue los tres contrastes específicos del producto gerencial desarrollado para el cuarto objetivo.
+
+\cuadroInforme{tab:az12}{Síntesis por objetivos}{J{.14\linewidth}J{.21\linewidth}YY}{%
+Objetivo & Relación o producto & Hallazgo & Alcance\\\midrule
+OE1 · H1 & Planificación y avance & 3 de 4 pares significativos. P1 se asocia con D1 y D2. P2 se asocia con D1. & Se rechaza la nulidad conjunta. \\
+OE2 · H2 & Verificación y conformidad & 3 de 4 pares significativos. P4 con D3 presenta \(\rho_s\) = 0,5710. & Se rechaza la nulidad conjunta. \\
+OE3 · H3 & Trazabilidad y retrabajo & 1 de 4 pares significativo. P5 con D5 presenta \(\rho_s\) = \(-\)0,3891. & Existe asociación inversa. No implica mejora. \\
+OE4 & Modelo de control & Siete etapas articuladas en cuatro fases de control. & El OE4 se cumple con la propuesta que asigna responsabilidades y organiza las acciones correctivas. \\
+OG · HG & Sistema de calidad y desempeño & 7 de 12 pares significativos, seis positivos y uno inverso. & Se rechaza la nulidad global en los casos analizados. \\
+}{OE corresponde al objetivo específico y OG al objetivo general. Los contrastes corresponden al escenario anual.}
+
+El resultado general mostró que la relación entre las prácticas de calidad y el desempeño varió según la decisión examinada. La preparación se asoció con las dos medidas de cumplimiento físico y la oportunidad de los ensayos con ambas medidas de conformidad. En el seguimiento de las deficiencias, la relación significativa se concentró en la integridad de los registros y la proporción de lotes sin retrabajo, con dirección inversa.
+
+El cuarto objetivo se cumplió con la formulación del modelo. La propuesta conserva la primera decisión sobre el lote, identifica las cantidades que requirieron una nueva intervención y asigna la verificación de cada obligación a un responsable. Su alcance se circunscribe a la organización del control de calidad del cierre de Azulmina bajo las condiciones descritas en el estudio.
 
 \bibliografiaInforme
 \referencia{Activos Mineros S.A.C. (2023, diciembre). \textit{Informe de rendición de cuentas de titulares por periodo anual}. \url{https://www.amsac.pe/wp-content/uploads/2024/06/Informe-de-Rendicion-de-Cuentas-de-Titulares_AMSAC-2023_anexosRYORRRRRR.pdf}}
