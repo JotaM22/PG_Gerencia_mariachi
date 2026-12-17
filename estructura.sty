@@ -86,15 +86,35 @@
 \newcommand{\temaInforme}[1]{\tituloManual{#1}}
 \newcommand{\bibliografiaInforme}{\clearpage\phantomsection
  \addcontentsline{toc}{section}{Referencias}\rotuloPlan{REFERENCIAS}\iniciarReferencias}
+% Medir el alto disponible antes de girar la página y reservar el pie.
+\newsavebox{\cajaMatrizInforme}
+\newlength{\altoMatrizInforme}
 \newenvironment{matrizInforme}[1]{%
- \begin{landscape}\thispagestyle{empty}\estiloFicha\small
+ \setlength{\altoMatrizInforme}{\textwidth}%
+ \begin{landscape}\pagestyle{empty}\thispagestyle{empty}%
+ \begin{lrbox}{\cajaMatrizInforme}%
+ \begin{minipage}{\linewidth}%
+ \estiloFicha\setstretch{1}\small
  \refstepcounter{table}\phantomsection
  \addcontentsline{lot}{table}{\protect\numberline{\thetable}#1}%
  \tituloTabla{\thetable}{#1}\iniciotablaHorizontal
- \renewcommand{\arraystretch}{1.12}\noindent
+ \renewcommand{\arraystretch}{1.05}\noindent
  \begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{.145\linewidth}>{\RaggedRight\arraybackslash}p{.17\linewidth}>{\RaggedRight\arraybackslash}p{.145\linewidth}>{\RaggedRight\arraybackslash}p{.32\linewidth}>{\RaggedRight\arraybackslash}p{.16\linewidth}@{}}
  \toprule Variable & Definición operacional & Dimensión & Indicador & Instrumento \\\midrule}
- {\bottomrule\end{tabular}\par\paginaHorizontalCentro\end{landscape}}
+ {\bottomrule\end{tabular}\par
+ \end{minipage}\end{lrbox}%
+ \par\nointerlineskip
+ \vbox to \dimexpr\altoMatrizInforme-2pt\relax{%
+   \hbox to \linewidth{\hfil
+     \ifdim\dimexpr\ht\cajaMatrizInforme+\dp\cajaMatrizInforme\relax>\dimexpr\altoMatrizInforme-30pt\relax
+       \resizebox*{!}{\dimexpr\altoMatrizInforme-30pt\relax}{\usebox{\cajaMatrizInforme}}%
+     \else
+       \usebox{\cajaMatrizInforme}%
+     \fi\hfil}%
+   \vfil\nointerlineskip
+   \hbox to \linewidth{\hfil\normalfont\normalsize\thepage\hfil}%
+   \kern2pt}%
+ \end{landscape}}
 
 % Elementos indivisibles con leyenda e índice, en orden de lectura.
 \newcommand{\panelInforme}[4]{%
