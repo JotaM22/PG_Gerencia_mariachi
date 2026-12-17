@@ -66,7 +66,9 @@
   \loop\ifnum\value{page}<#3\relax\null\clearpage\repeat}
 \newcommand{\separadorInforme}[2]{%
   \clearpage\null\vfill\begingroup\setlength{\parskip}{0pt}%
-  \centering\Large\bfseries #1\par #2\par\endgroup\vfill\null\clearpage}
+  \raggedleft\setlength{\rightskip}{.75cm}%
+  \setstretch{1}\fontsize{12pt}{32.7bp}\selectfont\bfseries
+  #1\par #2\par\endgroup\vfill\null\clearpage}
 
 % Numeración del informe y entradas de los índices.
 \newcommand{\capituloInforme}[1]{%
